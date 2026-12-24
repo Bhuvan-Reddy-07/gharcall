@@ -1,61 +1,70 @@
-# GharCall — Winning Playbook (₹0 Spend, Max Score)
+# GharCall — Winning Playbook (₹0 Spend, 100/100 Leaderboard Plan)
 
-## 1. Zero-Cost Setup Checklist (Do Right Now — Day 1, Dec 25)
-
-1. **Claim your free 1,000 credits & API key (₹0):**
-   - Go to https://indus.sarvam.ai/ and sign in with your Luma-registered email.
-   - Generate a free API key and paste it into `gharcall/.env.local` as `SARVAM_API_KEY=...` (NEVER commit `.env.local`!).
-   - Alternatively, test inside the app by opening the bottom-left **Sample Preview / API Drawer** and pasting it into the session-only RAM field.
-2. **Create a public GitHub repo & sign in to `gh` (₹0):**
-   - Run `gh auth login` in terminal (or create `gharcall` on github.com as **Public**).
-   - Commit Day 1 work immediately and push!
-3. **Register on the Hackathon Leaderboard wall:**
-   - Submit **Started (5 pts)** update once your public repo exists and has a live Sarvam API call verified.
-4. **Join Sarvam AI Discord:** https://discord.com/invite/5rAsykttcs — watch for final submission portal link & exact track numbering!
+> Verified directly from `https://www.sarvam.ai/year-end-hackathon` on Dec 25, 2026 (00:08 IST).  
+> **Confirmed live registration:** `Hima Chandana Bhoomireddy` is listed on the live leaderboard (6,427 total builders registered; **0** active points approved at kickoff!).
 
 ---
 
-## 2. Leaderboard Maximization (10% of Final Score)
-
-| Action | Points | Exact Plan |
-| :--- | :---: | :--- |
-| **Build Streak (5 days)** | `15 pts` (`3 × 5`) | Push 1 genuine meaningful commit each IST day: **Dec 25, Dec 26, Dec 27, Dec 28, Dec 29**. |
-| **Started Stage** | `5 pts` | Public repo + first live Sarvam API call verified (Dec 25). |
-| **Building Stage** | `15 pts` | Core features live on free Vercel URL + 30s demo clip (Dec 26–27). |
-| **Shipped Stage** | `25 pts` | Full README, live link, 90s demo video, final submission (Dec 29). |
-| **Social Posts (×2)** | `20 pts` (`10 × 2`) | Post 2 real build updates on X tagging `@SarvamForDevs` + `#SarvamYearEndHackathon` and submit links on the hackathon wall. |
-| **Product Feedback** | `10 pts` | Submit genuine latency/edge-case notes from testing `saaras:v4`, `bulbul:v4-flash`, `sarvam-105b`, `sarvam-prism`, `mayura:v1`, and `sarvam-vision` using your registered Luma email. |
-| **Multi-Product Bonus** | High | GharCall genuinely integrates **6 distinct Sarvam products** in one cohesive user flow! |
-
-### Suggested 5-Day Commit Roadmap (Dec 25 – Dec 29)
-- **Dec 25 (Day 1):** Initial GharCall scaffold — Call Circle, 6 Sarvam API proxy routes, warm editorial UI, README.
-- **Dec 26 (Day 2):** Live API smoke tests across all 6 models with real key; tune `bulbul:v4-flash` persona names & `sarvam-prism` prompt wording from real responses; record real demo clips.
-- **Dec 27 (Day 3):** Add editable Memory Card fields + WhatsApp call-reminder ICS calendar export (free client-side `.ics` download!).
-- **Dec 28 (Day 4):** Polish mobile UX, Indic font rendering, accessibility pass, and deploy free to Vercel Hobby.
-- **Dec 29 (Day 5):** Record 90-second demo video, attach real live screenshots to README, post #2 on X, submit Product Feedback form, and submit final entry well before midnight!
+## 1. Exact 9 Official Tracks (9 Winners, Mystery Rewards)
+1. Resolution 01 · **Read More Books** — Build something that helps people read more and remember it.
+2. Resolution 02 · **Hit the Gym** — Build a fitness or health habit app.
+3. Resolution 03 · **Save More Money** — Build a tool that helps people spend smarter and save more.
+4. Resolution 04 · **Learn a New Skill** — Build a tutor or practice app for learning something new.
+5. Resolution 05 · **Stop Procrastinating** — Build an agent that gets everyday tasks done for you.
+6. Resolution 06 · **Call Family More** — *Build something that keeps people close to family and friends.* ← **GharCall Track!**
+7. Resolution 07 · **Post More Online** — Share your hackathon build journey in the most engaging social post.
+8. **Open Initiative** — Open track for any idea using at least one Sarvam AI product.
+9. **Beta Testers** — Special early-access track (email invite required).
 
 ---
 
-## 3. Two Ready-to-Post X Drafts (Authentic, Max Engagement)
+## 2. Exact 100-Point Leaderboard Formula (`10%` of Final Score)
+
+| Category | Rule | Cap | GharCall Plan |
+| :--- | :--- | :---: | :--- |
+| **Progress Stage** | `started=5`, `building=15`, `shipped=25` | **25 pts** | Hit `started` Dec 25, `building` Dec 26–27, `shipped` Dec 29 |
+| **Sarvam Products Used** | `10 pts × product` (checked in public GitHub code) | **30 pts** | **6/11 official products integrated!** (`Sarvam 105B`, `Sarvam Prism`, `Saaras`, `Bulbul`, `Mayura / Sarvam Translate`, `Document AI`) |
+| **Build Streak** | `3 pts × day` (public GitHub commits, IST days) | **15 pts** | 1 genuine meaningful commit every day: Dec 25, 26, 27, 28, 29 |
+| **Social Posts** | `10 pts × post` (approved via Wall form) | **20 pts** | 2 high-signal posts tagging **`@SarvamAI` AND `@SarvamForDevs`** + **`#SarvamYearEndHackathon`** |
+| **Product Feedback** | One-time detailed feedback form | **10 pts** | Submit real latency/edge-case report via https://tally.so/r/EqK2bo |
+| **TOTAL** | | **100 pts** | **Target: 100 / 100** |
+
+*The other **90%** comes from Sarvam judges reviewing every final submission (announced on Discord before Dec 30 midnight).*
+
+---
+
+## 3. Exact Official Links (All Free)
+- **Get Free API Key (1,000 credits):** https://indus.sarvam.ai/key-management?utm_source=devrel&utm_campaign=year-end-hackathon
+- **Docs:** https://docs.sarvam.ai?utm_source=devrel&utm_campaign=year-end-hackathon
+- **Live Leaderboard & Update Form:** https://www.sarvam.ai/year-end-hackathon
+- **Hackathon Wall:** https://www.sarvam.ai/year-end-hackathon/wall
+- **Product Feedback (+10 pts):** https://tally.so/r/EqK2bo
+- **Discord:** https://discord.com/invite/5rAsykttcs
+
+*Note: Reviews take ~3 hours (paused 12 AM–8 AM IST). Updates submitted with your registered Luma email.*
+
+---
+
+## 4. Two Ready-to-Post Social Drafts (Tag BOTH `@SarvamAI` & `@SarvamForDevs`!)
 
 ### Post 1 (Day 1–2 — Started / Building)
 > Day 1 of #SarvamYearEndHackathon — building **GharCall** (Track: Call Family More)
 >
-> We all say "I'll call Amma tonight", then get buried in labs & forget the small stuff she told us in Telugu/Hindi.
+> We all say "I'll call Amma tonight", then get buried in labs & forget the small stuff she mentioned in Telugu/Hindi.
 >
-> Wiring **6 @SarvamForDevs products** into one warm web app:
+> Wiring **6 @SarvamAI @SarvamForDevs products** into one warm, ₹0-infra web app:
 > - `saaras:v4` for code-mixed voice notes
 > - `sarvam-105b` for health/promise extraction
 > - `sarvam-prism` for call-urgency probabilities
 > - `mayura:v1` vs formal translate
 > - `bulbul:v4-flash` voice postcards
-> - `sarvam-vision` for handwritten slips
+> - `sarvam-vision` (Document AI) for handwritten slips
 >
-> Repo: `<YOUR_GITHUB_URL>`
+> Public repo: `<YOUR_GITHUB_URL>`
 > What's the one thing you always forget to ask when you call home?
 
-### Post 2 (Day 4–5 — Shipped + Video Clip)
-> Shipped **GharCall** for #SarvamYearEndHackathon @SarvamForDevs!
+### Post 2 (Day 4–5 — Shipped + 30–60s Video Clip)
+> Shipped **GharCall** for #SarvamYearEndHackathon with @SarvamAI @SarvamForDevs!
 >
 > Watch a 30s Telugu voice note turn into:
 > 1. Health & promise checklist (`saaras:v4` + `sarvam-105b`)
@@ -63,28 +72,26 @@
 > 3. Warm spoken reply vs stiff textbook translation (`mayura:v1` + `bulbul:v4-flash`)
 > 4. Handwritten prescription → spoken digest (`sarvam-vision`)
 >
-> ₹0 infra · 100% browser-local privacy · live demo: `<YOUR_VERCEL_URL>`
+> ₹0 hosting · browser-local privacy · live demo: `<YOUR_VERCEL_URL>`
 > Repo: `<YOUR_GITHUB_URL>`
 
-*(Attach a 30–60s screen recording playing real Bulbul audio! Video posts get 5x more judge attention.)*
+*(Also accepted on LinkedIn, Instagram, Threads, YouTube, Bluesky, Reddit, Medium, DEV, or Hashnode — always tag `@SarvamAI` and `@SarvamForDevs` + `#SarvamYearEndHackathon`.)*
 
 ---
 
-## 4. 90-Second Winning Demo Video Script
-
-- **0:00–0:15 (Hook):** *"I live away from home for college. Every week I tell myself I'll call Amma more — then forget her BP refill date and Nanna's checkup. Meet GharCall."*
-- **0:15–0:32 (Call Circle + Sarvam Prism):** Show the warm ivory dashboard, call streak, open promises, and click **Score with Prism** → highlight calibrated probabilities from `/v2/systemone`.
-- **0:32–0:52 (Voice Log: Saaras v4 + Sarvam 105B):** Record/play a real Telugu/Hindi code-mixed clip → show live transcription → extract Memory Card (health mention, promise, next-call topics) → save to Vault.
-- **0:52–1:12 (Postcard Studio: Mayura v1 vs Formal + Bulbul v4 Flash):** Type *"Sorry Amma, stuck in lab late tonight..."* → hit **Translate & Compare** → highlight the warmth difference → hit **Synthesize Voice** → play **real Bulbul WAV audio** loudly → click **Share on WhatsApp**.
-- **1:12–1:25 (Scan Note: Sarvam Vision):** Upload a handwritten list/prescription photo → extract items → play spoken digest in mother tongue.
-- **1:25–1:30 (Close):** *"Six Sarvam AI products, ₹0 to host, private in your browser — so you never miss a call home."*
+## 5. 5-Day Meaningful Commit Roadmap (IST Days)
+- **Dec 25 (Day 1):** Initial GharCall scaffold, 6 Sarvam API routes, Call Circle, Voice Log, Postcard Studio, Note Scanner, Vault, leaderboard tracker script.
+- **Dec 26 (Day 2):** Live API verification & prompt/voice tuning (once `SARVAM_API_KEY` is added) + free `.ics` Call-Home calendar reminder downloads + editable Memory Cards.
+- **Dec 27 (Day 3):** Richer Grandparent Story Audio Card exporter + automated unit/API tests + competitive differentiator updates from `COMPETITIVE_LOG.md`.
+- **Dec 28 (Day 4):** Mobile polish, Indic typography/contrast audit, free Vercel Hobby deployment, live URL verification.
+- **Dec 29 (Day 5):** Real screenshots & 90s demo video, Post #2, Tally feedback form (`+10 pts`), Shipped leaderboard update, and final submission before midnight!
 
 ---
 
-## 5. Product Feedback Notes Template (Fill with Real Observations After Live Testing!)
-
-Track these during Day 2 live testing so your +10 pts feedback form is genuinely valuable to Sarvam engineers:
-- Exact latency observed per endpoint (`saaras:v4`, `bulbul:v4-flash`, `sarvam-105b`, `sarvam-prism`, `mayura:v1`, `sarvam-vision`).
-- Any schema or doc mismatches (e.g., `bulbul:v4-flash` speaker catalog discoverability / REST vs WebSocket param naming).
-- Code-mixing accuracy on your real Telugu/Hindi voice clip.
-- How `sarvam-prism` calibrated probabilities behaved on borderline family reminders.
+## 6. 90-Second Demo Video Script
+- **0:00–0:15:** Hook — student away from home forgetting Amma's BP refill & Nanna's checkup.
+- **0:15–0:32:** Call Circle + live **Sarvam Prism** (`/v2/systemone`) calibrated urgency probabilities.
+- **0:32–0:52:** Voice Log — real Telugu/Hindi code-mixed clip → **Saaras v4** → **Sarvam 105B** Memory Card.
+- **0:52–1:12:** Postcard Studio — warm **Mayura v1** vs formal **Sarvam Translate** + real **Bulbul v4 Flash** WAV + WhatsApp share.
+- **1:12–1:25:** Scan Note — handwritten slip → **Sarvam Vision** checklist + spoken digest.
+- **1:25–1:30:** Close — *"6 Sarvam products, ₹0 infra, private on your device — never miss a call home."*
