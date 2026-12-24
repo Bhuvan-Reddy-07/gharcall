@@ -1,0 +1,86 @@
+# GharCall — Never miss a call home
+
+> **Sarvam AI Year-End Hackathon 2026 · Track: Resolution 06 — Call Family More**  
+> Built to turn fast regional-language voice notes, handwritten slips from home, and busy student schedules into warm, consistent family connections — strictly **₹0 to run**.
+
+![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-6%20Products-C8552E?style=flat-square)
+![Cost](https://img.shields.io/badge/Hosting%20%26%20DB-%E2%82%B90%20Free%20Tier-2F6F5E?style=flat-square)
+![Next.js](https://img.shields.io/badge/Next.js-16%20App%20Router-1F1916?style=flat-square)
+
+---
+
+## Why GharCall?
+
+Most "call family more" reminders fail because they are dumb alarms. When students or engineers finally call home after a long week, they speak across Telugu, Hindi, Tamil, Kannada, Bengali, Marathi, or Hinglish code-mixing — and forget half the important details: *whose BP tablets are running low, when the checkup is, what parcel Dadi mentioned, or what to ask next time.*
+
+**GharCall** only truly works because of **Sarvam AI's sovereign Indic stack**:
+
+| Sarvam Product | Model / Endpoint | Role in GharCall |
+| :--- | :--- | :--- |
+| **Saaras v4** | `POST /speech-to-text` (`saaras:v4`) | Transcribes 22 Indian languages & code-mixed voice notes (`codemix`, `transcribe`, `translate`, `translit`, `verbatim`). |
+| **Sarvam 105B** | `POST /v2/chat/completions` (`sarvam-105b`) | Extracts structured Memory Cards: summary, health mentions, open promises, dates, mood, and warm next-call talking points. |
+| **Sarvam Prism** | `POST /v2/systemone` (`sarvam-prism`) | Computes calibrated `call_today` probabilities, urgency scores, and top reach-out reasons per family member. |
+| **Mayura v1 + Sarvam Translate** | `POST /translate` (`mayura:v1`, `sarvam-translate:v1`) | Side-by-side comparison of warm colloquial speech vs. formal textbook translation across Indian languages. |
+| **Bulbul v4 Flash** | `POST /text-to-speech` (`bulbul:v4-flash`, `bulbul:v3` fallback) | Generates expressive WAV Voice Postcards and spoken note digests ready to download or share on WhatsApp. |
+| **Sarvam Vision** | `POST /doc-ai/v1/job/parse` (`sarvam-vision`) | Reads handwritten prescriptions, grocery lists, and wedding invites, turning them into checklists & spoken digests. |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser / Mobile Mic & Camera] --> UI[Next.js App Router UI]
+    UI --> API[Secure Server API Routes]
+    API --> STT[Saaras v4 STT]
+    API --> LLM[Sarvam 105B JSON Extract]
+    API --> PR[Sarvam Prism Decisions]
+    API --> TR[Mayura v1 + Translate]
+    API --> TTS[Bulbul v4 Flash TTS]
+    API --> DOC[Sarvam Vision Doc AI]
+    UI <--> LS[(Browser localStorage\nZero DB Cost)]
+```
+
+- **Zero API key leakage:** All Sarvam requests go through server-side Next.js routes (`/api/*`). Optional session BYOK keys are held purely in React RAM (never saved to `localStorage`, cookies, or logs).
+- **Transparent Demo Mode:** Without an API key, GharCall honestly displays **`Sample Preview`** badges so judges can explore every workflow immediately with realistic Indian family data. Add a free `SARVAM_API_KEY` from [indus.sarvam.ai](https://indus.sarvam.ai/) to switch every flow to **`Live Sarvam API`**.
+- **Strict Credit Protection:** Audio capped at 30s / 8 MB, TTS capped at 600 chars, live per-model session call counter built into the API Status Drawer.
+
+---
+
+## Local Setup (2 minutes, ₹0)
+
+```bash
+git clone <your-repo-url>
+cd gharcall
+npm install
+
+cp .env.example .env.local
+# Add your free hackathon API key from https://indus.sarvam.ai/ to .env.local:
+# SARVAM_API_KEY=your_key_here
+
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Free Deployment (Vercel Hobby)
+
+1. Push this repo to a **public** GitHub repository (make sure `.env.local` is ignored).
+2. Import the repo at [vercel.com/new](https://vercel.com/new) (Hobby tier — ₹0, no card required).
+3. Add environment variable `SARVAM_API_KEY` in Project Settings → Environment Variables.
+4. Click **Deploy**.
+
+## Privacy & Cost Design
+
+- No database, no authentication fees, no paid third-party APIs.
+- All personal contacts, call notes, promises, and stories stay inside your browser's `localStorage`, with one-click **Export JSON** and **Reset Demo**.
+- Error handlers redact API keys and cap file/character sizes.
+
+## Build Verification
+
+```bash
+npm run lint
+npm run build
+```
+
+Built during **Sarvam AI Year-End Hackathon (Dec 25 – Dec 30, 2026)**.
