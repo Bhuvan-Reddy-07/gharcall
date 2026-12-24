@@ -149,9 +149,10 @@ Return ONLY valid JSON (no markdown, no prose) with this exact schema:
       "api-subscription-key": apiKey,
     },
     body: JSON.stringify({
-      model: "sarvam-105b",
+      // sarvam-105b-conversations returns direct JSON in ~280ms with 0 reasoning-token waste
+      model: "sarvam-105b-conversations",
       temperature: 0.2,
-      max_tokens: 600,
+      max_tokens: 550,
       messages: [
         { role: "system", content: systemPrompt },
         {
@@ -195,7 +196,7 @@ Return ONLY valid JSON (no markdown, no prose) with this exact schema:
       ? parsed.nextCallTopics.map(String).filter(Boolean).slice(0, 5)
       : ["Ask how their week has been going"],
     mood,
-    modelUsed: data.model ?? "sarvam-105b",
+    modelUsed: data.model ?? "sarvam-105b-conversations",
   };
 }
 
@@ -400,6 +401,7 @@ export async function bulbulSpeak(params: {
 
   const attempts: Array<{ model: string; speaker: string }> = [
     { model: "bulbul:v4-flash", speaker: params.speaker || lang.v4Speaker },
+    { model: "bulbul:v4-flash", speaker: lang.v4Speaker },
     { model: "bulbul:v3", speaker: lang.v3Speaker },
     { model: "bulbul:v3", speaker: "shubh" },
   ];
@@ -509,6 +511,13 @@ export async function visionParseDocument(params: {
         throw new Error(`Sarvam Vision results fetch failed — HTTP ${resultsRes.status}: ${sanitizeErrorMessage(errText, apiKey)}`);
       }
       const raw = (await resultsRes.json()) as {
+        documents?: Array<{
+          pages?: Array<{
+            blocks?: Array<{ text?: string }>;
+            markdown?: string;
+            content?: string;
+          }>;
+        }>;
         pages?: Array<{ blocks?: Array<{ text?: string }>; markdown?: string; content?: string }>;
         markdown?: string;
         text?: string;
@@ -530,28 +539,45 @@ export async function visionParseDocument(params: {
   throw new Error(`Sarvam Vision job ${jobId} is still processing. Try again in a moment with a smaller image.`);
 }
 
+type VisionPage = {
+  blocks?: Array<{ text?: string }>;
+  markdown?: string;
+  content?: string;
+};
+
+function extractTextFromPages(pages: VisionPage[]): string {
+  const parts: string[] = [];
+  for (const page of pages) {
+    if (typeof page.markdown === "string" && page.markdown.trim()) {
+      parts.push(page.markdown.trim());
+    } else if (typeof page.content === "string" && page.content.trim()) {
+      parts.push(page.content.trim());
+    } else if (Array.isArray(page.blocks)) {
+      const blockLines = page.blocks
+        .map((b) => b.text?.trim())
+        .filter((t): t is string => Boolean(t));
+      if (blockLines.length) parts.push(blockLines.join("\n"));
+    }
+  }
+  return parts.join("\n\n").trim();
+}
+
 function extractTextFromVisionResult(raw: {
-  pages?: Array<{ blocks?: Array<{ text?: string }>; markdown?: string; content?: string }>;
+  documents?: Array<{ pages?: VisionPage[] }>;
+  pages?: VisionPage[];
   markdown?: string;
   text?: string;
 }): string {
   if (typeof raw.markdown === "string" && raw.markdown.trim()) return raw.markdown.trim();
   if (typeof raw.text === "string" && raw.text.trim()) return raw.text.trim();
+  if (Array.isArray(raw.documents) && raw.documents.length) {
+    const docParts = raw.documents
+      .map((doc) => (Array.isArray(doc.pages) ? extractTextFromPages(doc.pages) : ""))
+      .filter(Boolean);
+    if (docParts.length) return docParts.join("\n\n").trim();
+  }
   if (Array.isArray(raw.pages)) {
-    const parts: string[] = [];
-    for (const page of raw.pages) {
-      if (typeof page.markdown === "string" && page.markdown.trim()) {
-        parts.push(page.markdown.trim());
-      } else if (typeof page.content === "string" && page.content.trim()) {
-        parts.push(page.content.trim());
-      } else if (Array.isArray(page.blocks)) {
-        const blockLines = page.blocks
-          .map((b) => b.text?.trim())
-          .filter((t): t is string => Boolean(t));
-        if (blockLines.length) parts.push(blockLines.join("\n"));
-      }
-    }
-    return parts.join("\n\n").trim();
+    return extractTextFromPages(raw.pages);
   }
   return "";
 }
@@ -571,7 +597,7 @@ export async function sarvamSummarizeNote(params: {
       "api-subscription-key": apiKey,
     },
     body: JSON.stringify({
-      model: "sarvam-105b",
+      model: "sarvam-105b-conversations",
       temperature: 0.2,
       max_tokens: 550,
       messages: [
@@ -615,6 +641,6 @@ Return ONLY valid JSON:
       ? parsed.actionItems.map(String).filter(Boolean).slice(0, 8)
       : [],
     spokenDigest: String(parsed.spokenDigest ?? parsed.summary ?? ""),
-    modelUsed: data.model ?? "sarvam-105b",
+    modelUsed: data.model ?? "sarvam-105b-conversations",
   };
 }

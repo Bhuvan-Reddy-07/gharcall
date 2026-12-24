@@ -18,7 +18,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "te",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "kavya_te_conversational",
+    v4Speaker: "kavitha_te_conversation",
     v3Speaker: "priya",
   },
   {
@@ -28,7 +28,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "ta",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "priya_ta_conversational",
+    v4Speaker: "meenakshi_ta_narration",
     v3Speaker: "ritu",
   },
   {
@@ -38,7 +38,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "kn",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "priya_kn_conversational",
+    v4Speaker: "chaitra_kn_conversation",
     v3Speaker: "kavya",
   },
   {
@@ -48,7 +48,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "ml",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "priya_ml_conversational",
+    v4Speaker: "anagha_ml_companion",
     v3Speaker: "priya",
   },
   {
@@ -58,7 +58,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "bn",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "ishita_bn_conversational",
+    v4Speaker: "roopa_bn_conversational",
     v3Speaker: "pooja",
   },
   {
@@ -68,7 +68,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "mr",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "kavya_mr_conversational",
+    v4Speaker: "ishita_mr_conversational",
     v3Speaker: "neha",
   },
   {
@@ -78,7 +78,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "gu",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "priya_gu_conversational",
+    v4Speaker: "pooja_gu_conversational",
     v3Speaker: "ritu",
   },
   {
@@ -88,7 +88,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "pa",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "simran_pa_conversational",
+    v4Speaker: "anand_pa_conversation",
     v3Speaker: "simran",
   },
   {
@@ -98,7 +98,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "od",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "priya_od_conversational",
+    v4Speaker: "rashmita_or_companion",
     v3Speaker: "priya",
   },
   {
@@ -108,7 +108,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     tag: "en",
     mayuraSupported: true,
     bulbulSupported: true,
-    v4Speaker: "ishita_enhi_companion",
+    v4Speaker: "aparna_en_companion",
     v3Speaker: "shubh",
   },
   // Extended scheduled languages supported by sarvam-translate:v1 & saaras:v4
@@ -118,8 +118,8 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     nativeLabel: "অসমীয়া",
     tag: "as",
     mayuraSupported: false,
-    bulbulSupported: false,
-    v4Speaker: "ishita_enhi_companion",
+    bulbulSupported: true,
+    v4Speaker: "kangkana_as_conversational",
     v3Speaker: "priya",
   },
   {

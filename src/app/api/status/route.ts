@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     hasSessionKey,
     models: {
       saaras: "saaras:v4",
-      sarvam105b: "sarvam-105b",
+      sarvam105b: "sarvam-105b-conversations",
       prism: "sarvam-prism",
       mayura: "mayura:v1 / sarvam-translate:v1",
       bulbul: "bulbul:v4-flash (v3 fallback)",

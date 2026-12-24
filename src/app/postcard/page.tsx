@@ -42,7 +42,7 @@ export default function PostcardPage() {
   const selectedMember = members.find((m) => m.id === memberId) ?? members[0];
   const [targetLang, setTargetLang] = useState(selectedMember?.language ?? "te-IN");
   const [draftText, setDraftText] = useState(QUICK_DRAFTS[0].text);
-  const [speaker, setSpeaker] = useState("kavya");
+  const [speaker, setSpeaker] = useState("auto");
   const [pace, setPace] = useState(0.98);
 
   const [busyTranslate, setBusyTranslate] = useState(false);
