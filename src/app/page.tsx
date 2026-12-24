@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   CalendarDays,
+  CalendarPlus,
   CheckCircle2,
   Circle,
   HeartHandshake,
@@ -21,6 +22,7 @@ import { useGharCall } from "@/lib/store";
 import { daysSince, formatRelativeDays, getLanguage } from "@/lib/languages";
 import { StatusBadge } from "@/components/StatusBadge";
 import { MemberModal } from "@/components/MemberModal";
+import { downloadCallReminderIcs } from "@/lib/ics";
 
 const URGENCY_STYLES: Record<string, string> = {
   Urgent: "bg-[#fceae4] text-[#9b3412] border-[#f0c5b6]",
@@ -333,6 +335,15 @@ export default function HomePage() {
                     >
                       <CheckCircle2 className="h-3.5 w-3.5 text-[#2f6f5e]" />
                       I called today
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => downloadCallReminderIcs(member, latestMemory)}
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer"
+                      title="Download recurring calendar reminder with talking points"
+                    >
+                      <CalendarPlus className="h-3.5 w-3.5 text-[#5b5f97]" />
+                      Remind (.ics)
                     </button>
                     <Link
                       href={`/postcard?member=${member.id}`}
