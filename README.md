@@ -20,7 +20,7 @@ Most "call family more" reminders fail because they are dumb alarms. When studen
 | :--- | :--- | :--- |
 | **Saaras v4** | `POST /speech-to-text` (`saaras:v4`) | Transcribes 22 Indian languages & code-mixed voice notes (`codemix`, `transcribe`, `translate`, `translit`, `verbatim`) — verified `458 ms` round-trip Telugu. |
 | **Sarvam 105B** | `POST /v2/chat/completions` (`sarvam-105b-conversations`) | Extracts structured Memory Cards: summary, health mentions, open promises, dates, mood, and warm next-call talking points (`282 ms`, 0 reasoning tokens). |
-| **Token Factory** | `POST /v2/chat/completions` (`gemma4`, `qwen38-27b`, `glm5.3-flash`) | Lets users swap between sovereign Sarvam 105B and Sarvam-hosted open-weight models for extraction comparison (`475–636 ms`). |
+| **Token Factory** | `POST /v2/chat/completions` & `/v2/embeddings` (`gemma4`, `qwen38-27b`, `glm5.3-flash`, `embeddinggemma-2`) | Open-weight model extraction selector (`475–636 ms`) **plus** cross-lingual semantic search across Telugu/Hindi/Tamil/Kannada/English memories (`322 ms`, 768-dim). |
 | **Sarvam Prism** | `POST /v2/systemone` (`sarvam-prism`) | Computes calibrated `call_today` probabilities, urgency scores, and top reach-out reasons per family member (`176 ms`, 0 output tokens). |
 | **Mayura v1 + Sarvam Translate** | `POST /translate` (`mayura:v1`, `sarvam-translate:v1`) | Side-by-side comparison of warm colloquial speech vs. formal textbook translation across Indian languages (`822–1464 ms`). |
 | **Bulbul v4 Flash** | `POST /text-to-speech` (`bulbul:v4-flash`, `bulbul:v3` fallback) | Expressive WAV Voice Postcards & spoken digests using verified regional persona voices across 12 languages including Assamese (`993 ms`). |

@@ -114,3 +114,28 @@
   - `#9` **Harshavardhan Chandragiri** — `188 pts` (stage=`building`, prods=`7`, days=`1`, posts=`5`)
   - `#10` **Samir Akbar Sayyad** — `185 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
 
+## Snapshot — 2026-12-26 01:26 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1054` (+490 since last scan)
+- **Stages:** `none=5628`, `started=618`, `building=181`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`122`, stage=`started`, total=`154/100`, products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Mayura / Sarvam Translate', 'Document AI']`, days=`1`, posts=`5`
+- **Product adoption:** Sarvam 105B: 694, Bulbul: 634, Saaras: 624, Mayura / Sarvam Translate: 340, Sarvam Prism: 313, Document AI: 258, Token Factory: 130, Dictate: 89, Content Studio: 67, Voice Agents: 34, Cowork: 7
+- **Top active builders:**
+  - `#1` **Paramvir Singh** — `222 pts` (stage=`building`, prods=`9`, days=`1`, posts=`10`)
+  - `#2` **Sheik Shareef** — `220 pts` (stage=`building`, prods=`9`, days=`1`, posts=`10`)
+  - `#3` **Gourav R Shetty** — `217 pts` (stage=`building`, prods=`9`, days=`1`, posts=`9`)
+  - `#4` **Mitun Manav G Y** — `215 pts` (stage=`building`, prods=`8`, days=`1`, posts=`10`)
+  - `#5` **SHAIK KHADEER BASHA** — `215 pts` (stage=`building`, prods=`8`, days=`1`, posts=`10`)
+  - `#6` **VEERABABU JAKKULA** — `214 pts` (stage=`building`, prods=`11`, days=`1`, posts=`5`)
+  - `#7` **Mokshit Sharma** — `211 pts` (stage=`building`, prods=`10`, days=`1`, posts=`6`)
+  - `#8` **shambhavi .** — `209 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#9` **Aditya Vikram Singh** — `209 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#10` **pragnesh** — `208 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+
+### Competitor Watch — First Confirmed `Call Family More` Rival (2026-12-26 01:26 IST)
+- **`Roz`** (`suprith41` / Suprith Rao): AI agent check-in link for elderly parents (photo prescription → bot calls parents → summary). Uses 6 Sarvam products (Saaras, Bulbul, 105B, Document AI, Prism, Mayura).
+- **GharCall's Clear Judge Advantage (`90%` review):**
+  1. **Track philosophy:** `Roz` *replaces* the user's call with an AI bot; **GharCall helps humans actually call their family more** (stronger emotional fit for *"Call Family More"*!).
+  2. **Product depth:** GharCall ships **7 verified Sarvam products** (adding **Token Factory** open-weights + **`embeddinggemma-2`** cross-lingual semantic search) vs 6.
+  3. **Polish & assets:** Live **96s `bulbul:v4-flash`-narrated demo video**, **installable PWA**, **RFC 5545 `.ics` talking-point reminders**, and **printable A5 bilingual Family Story Keepsake Cards**.
+

@@ -7,8 +7,10 @@ import {
   Circle,
   Download,
   HeartPulse,
+  Loader2,
   Plus,
   Search,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { useGharCall } from "@/lib/store";
@@ -25,6 +27,8 @@ export default function VaultPage() {
     memories,
     stories,
     nowMs,
+    apiHeaders,
+    recordApiCall,
     togglePromise,
     addPromise,
     deleteMemory,
@@ -32,6 +36,50 @@ export default function VaultPage() {
   } = useGharCall();
   const [tab, setTab] = useState<TabKey>("all");
   const [query, setQuery] = useState("");
+  const [semanticBusy, setSemanticBusy] = useState(false);
+  const [semanticScores, setSemanticScores] = useState<Record<string, number> | null>(null);
+  const [semanticLabel, setSemanticLabel] = useState("");
+
+  const handleSemanticSearch = async () => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      setSemanticScores(null);
+      setSemanticLabel("");
+      return;
+    }
+    setSemanticBusy(true);
+    try {
+      const docs = [
+        ...memories.map((mem) => ({
+          id: mem.id,
+          text: `${mem.summary} ${mem.englishTranslation} ${mem.originalTranscript} ${mem.healthMentions.join(" ")}`,
+        })),
+        ...stories.map((st) => ({
+          id: st.id,
+          text: `${st.title} ${st.englishText} ${st.originalText}`,
+        })),
+      ];
+      const res = await fetch("/api/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...apiHeaders },
+        body: JSON.stringify({ query: trimmed, docs }),
+      });
+      const json = (await res.json()) as {
+        matches?: Array<{ id: string; score: number }>;
+        modelUsed?: string;
+        dataSource?: "live" | "sample";
+      };
+      if (res.ok && Array.isArray(json.matches)) {
+        const map: Record<string, number> = {};
+        for (const m of json.matches) map[m.id] = m.score;
+        setSemanticScores(map);
+        setSemanticLabel(json.modelUsed ?? "embeddinggemma-2");
+        if (json.dataSource === "live") recordApiCall("tokenFactory");
+      }
+    } finally {
+      setSemanticBusy(false);
+    }
+  };
   const [newPromiseDrafts, setNewPromiseDrafts] = useState<Record<string, string>>({});
   const [showStoryForm, setShowStoryForm] = useState(false);
   const [storyMemberId, setStoryMemberId] = useState(members[0]?.id ?? "");
@@ -63,9 +111,10 @@ export default function VaultPage() {
   const q = query.trim().toLowerCase();
 
   const filteredMemories = useMemo(() => {
-    return memories.filter((mem) => {
+    const base = memories.filter((mem) => {
       if (tab === "health" && mem.healthMentions.length === 0) return false;
       if (tab === "promises" && mem.promises.length === 0) return false;
+      if (semanticScores) return mem.id in semanticScores;
       if (!q) return true;
       const member = members.find((m) => m.id === mem.memberId);
       return [
@@ -80,14 +129,23 @@ export default function VaultPage() {
         .toLowerCase()
         .includes(q);
     });
-  }, [memories, members, tab, q]);
+    if (semanticScores) {
+      return [...base].sort((a, b) => (semanticScores[b.id] ?? 0) - (semanticScores[a.id] ?? 0));
+    }
+    return base;
+  }, [memories, members, tab, q, semanticScores]);
 
   const filteredStories = useMemo(() => {
+    if (semanticScores) {
+      return stories
+        .filter((s) => s.id in semanticScores)
+        .sort((a, b) => (semanticScores[b.id] ?? 0) - (semanticScores[a.id] ?? 0));
+    }
     if (!q) return stories;
     return stories.filter((s) =>
       [s.title, s.originalText, s.englishText].join(" ").toLowerCase().includes(q)
     );
-  }, [stories, q]);
+  }, [stories, q, semanticScores]);
 
   const TABS: { key: TabKey; label: string }[] = [
     { key: "all", label: `All Memories (${memories.length})` },
@@ -111,14 +169,46 @@ export default function VaultPage() {
           </p>
         </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search className="h-4 w-4 text-[#8a7c71] absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search memories..."
-            className="w-full rounded-full border border-[#e6dac9] bg-white pl-9 pr-4 py-2 text-sm focus:outline-none focus:border-[#c8552e]"
-          />
+        <div className="flex flex-col sm:items-end gap-1.5 w-full sm:w-auto">
+          <div className="flex gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="h-4 w-4 text-[#8a7c71] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  if (semanticScores) {
+                    setSemanticScores(null);
+                    setSemanticLabel("");
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void handleSemanticSearch();
+                }}
+                placeholder="Search across languages..."
+                className="w-full rounded-full border border-[#e6dac9] bg-white pl-9 pr-4 py-2 text-sm focus:outline-none focus:border-[#c8552e]"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={semanticBusy || !query.trim()}
+              onClick={() => void handleSemanticSearch()}
+              className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold cursor-pointer shrink-0"
+              title="Cross-lingual semantic search via embeddinggemma-2"
+            >
+              {semanticBusy ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-[#c8552e]" />
+              )}
+              AI Search
+            </button>
+          </div>
+          {semanticLabel ? (
+            <span className="text-[10px] text-[#2f6f5e] font-medium">
+              Ranked by {semanticLabel} ({Object.keys(semanticScores ?? {}).length} matches)
+            </span>
+          ) : null}
         </div>
       </div>
 
@@ -292,6 +382,11 @@ export default function VaultPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
+                      {semanticScores && mem.id in semanticScores ? (
+                        <span className="rounded-full bg-[#e6f0ec] border border-[#bfd7ce] px-2 py-0.5 text-[10px] font-semibold text-[#225547] tabular-nums">
+                          {semanticScores[mem.id]}% match
+                        </span>
+                      ) : null}
                       <StatusBadge source={mem.dataSource} />
                       <button
                         type="button"
