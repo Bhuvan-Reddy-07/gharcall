@@ -5,20 +5,60 @@ import {
   BookHeart,
   CheckCircle2,
   Circle,
+  Download,
   HeartPulse,
+  Plus,
   Search,
+  Trash2,
 } from "lucide-react";
 import { useGharCall } from "@/lib/store";
-import { formatRelativeDays, getLanguage } from "@/lib/languages";
+import { INDIAN_LANGUAGES, formatRelativeDays, getLanguage } from "@/lib/languages";
+import { downloadStoryKeepsake } from "@/lib/keepsake";
 import { StatusBadge } from "@/components/StatusBadge";
 import { AudioPlayer } from "@/components/AudioPlayer";
 
 type TabKey = "all" | "promises" | "health" | "stories";
 
 export default function VaultPage() {
-  const { members, memories, stories, nowMs, togglePromise } = useGharCall();
+  const {
+    members,
+    memories,
+    stories,
+    nowMs,
+    togglePromise,
+    addPromise,
+    deleteMemory,
+    addStory,
+  } = useGharCall();
   const [tab, setTab] = useState<TabKey>("all");
   const [query, setQuery] = useState("");
+  const [newPromiseDrafts, setNewPromiseDrafts] = useState<Record<string, string>>({});
+  const [showStoryForm, setShowStoryForm] = useState(false);
+  const [storyMemberId, setStoryMemberId] = useState(members[0]?.id ?? "");
+  const [storyTitle, setStoryTitle] = useState("");
+  const [storyLang, setStoryLang] = useState(members[0]?.language ?? "hi-IN");
+  const [storyOriginal, setStoryOriginal] = useState("");
+  const [storyEnglish, setStoryEnglish] = useState("");
+
+  const handleAddStory = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!storyTitle.trim() || !storyOriginal.trim()) return;
+    addStory({
+      id: `st-${Date.now()}`,
+      memberId: storyMemberId || members[0]?.id || "mem-amma",
+      title: storyTitle.trim(),
+      language: storyLang,
+      originalText: storyOriginal.trim(),
+      englishText: storyEnglish.trim() || storyOriginal.trim(),
+      createdAt: new Date().toISOString(),
+      durationSec: 30,
+      dataSource: "live",
+    });
+    setStoryTitle("");
+    setStoryOriginal("");
+    setStoryEnglish("");
+    setShowStoryForm(false);
+  };
 
   const q = query.trim().toLowerCase();
 
@@ -100,40 +140,126 @@ export default function VaultPage() {
       </div>
 
       {tab === "stories" ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredStories.map((st) => {
-            const member = members.find((m) => m.id === st.memberId);
-            const lang = getLanguage(st.language);
-            return (
-              <article key={st.id} className="paper-card rounded-3xl p-6 space-y-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#d98a1f]">
-                      <BookHeart className="h-3.5 w-3.5" />
-                      {member?.name ?? "Family"} · {lang.nativeLabel}
-                    </span>
-                    <h2 className="font-display text-2xl font-semibold text-[#1f1916] mt-1">
-                      {st.title}
-                    </h2>
-                  </div>
-                  <StatusBadge source={st.dataSource} />
-                </div>
+        <div className="space-y-4">
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setShowStoryForm((v) => !v)}
+              className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              {showStoryForm ? "Close Form" : "Preserve New Story"}
+            </button>
+          </div>
 
-                <blockquote className="text-sm text-[#1f1916] leading-relaxed bg-[#faf6f0] rounded-2xl p-4 border-l-4 border-[#d98a1f]">
-                  {st.originalText}
-                </blockquote>
-                <p className="text-xs text-[#5f534b] leading-relaxed">
-                  {st.englishText}
-                </p>
-
-                <AudioPlayer
-                  fallbackText={st.originalText}
-                  languageCode={st.language}
-                  label={`Listen in ${lang.label}`}
+          {showStoryForm ? (
+            <form onSubmit={handleAddStory} className="paper-card rounded-3xl p-5 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input
+                  required
+                  value={storyTitle}
+                  onChange={(e) => setStoryTitle(e.target.value)}
+                  placeholder="Story title"
+                  className="rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
                 />
-              </article>
-            );
-          })}
+                <select
+                  value={storyMemberId}
+                  onChange={(e) => {
+                    setStoryMemberId(e.target.value);
+                    const m = members.find((x) => x.id === e.target.value);
+                    if (m) setStoryLang(m.language);
+                  }}
+                  className="rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
+                >
+                  {members.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} ({m.relation})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={storyLang}
+                  onChange={(e) => setStoryLang(e.target.value)}
+                  className="rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
+                >
+                  {INDIAN_LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.label} ({l.nativeLabel})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <textarea
+                required
+                rows={2}
+                value={storyOriginal}
+                onChange={(e) => setStoryOriginal(e.target.value)}
+                placeholder="Original quote in their language..."
+                className="w-full rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
+              />
+              <textarea
+                rows={2}
+                value={storyEnglish}
+                onChange={(e) => setStoryEnglish(e.target.value)}
+                placeholder="English translation (optional)..."
+                className="w-full rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
+              />
+              <div className="flex justify-end">
+                <button type="submit" className="btn-primary rounded-full px-5 py-2 text-xs font-semibold cursor-pointer">
+                  Save Story
+                </button>
+              </div>
+            </form>
+          ) : null}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredStories.map((st) => {
+              const member = members.find((m) => m.id === st.memberId);
+              const lang = getLanguage(st.language);
+              return (
+                <article key={st.id} className="paper-card rounded-3xl p-6 space-y-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#d98a1f]">
+                        <BookHeart className="h-3.5 w-3.5" />
+                        {member?.name ?? "Family"} · {lang.nativeLabel}
+                      </span>
+                      <h2 className="font-display text-2xl font-semibold text-[#1f1916] mt-1">
+                        {st.title}
+                      </h2>
+                    </div>
+                    <StatusBadge source={st.dataSource} />
+                  </div>
+
+                  <blockquote className="text-sm text-[#1f1916] leading-relaxed bg-[#faf6f0] rounded-2xl p-4 border-l-4 border-[#d98a1f]">
+                    {st.originalText}
+                  </blockquote>
+                  <p className="text-xs text-[#5f534b] leading-relaxed">
+                    {st.englishText}
+                  </p>
+
+                  <AudioPlayer
+                    fallbackText={st.originalText}
+                    languageCode={st.language}
+                    label={`Listen in ${lang.label}`}
+                  />
+
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadStoryKeepsake(st, member, `${lang.label} (${lang.nativeLabel})`)
+                      }
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[#c8552e]" />
+                      Save Keepsake Card
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       ) : (
         <div className="space-y-4">
@@ -165,7 +291,17 @@ export default function VaultPage() {
                         <p className="text-[11px] text-[#8a7c71]">{mem.modelUsed}</p>
                       </div>
                     </div>
-                    <StatusBadge source={mem.dataSource} />
+                    <div className="flex items-center gap-2">
+                      <StatusBadge source={mem.dataSource} />
+                      <button
+                        type="button"
+                        onClick={() => deleteMemory(mem.id)}
+                        className="h-7 w-7 rounded-full flex items-center justify-center text-[#8a7c71] hover:text-[#9b3412] hover:bg-[#fceae4] cursor-pointer"
+                        aria-label="Delete memory"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
 
                   <p className="text-sm font-medium text-[#1f1916] leading-relaxed">
@@ -201,31 +337,56 @@ export default function VaultPage() {
                     </div>
                   ) : null}
 
-                  {mem.promises.length > 0 ? (
-                    <div className="space-y-1.5 pt-1">
-                      {mem.promises.map((p) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => togglePromise(mem.id, p.id)}
-                          className="w-full text-left flex items-center gap-2 rounded-xl px-3 py-2 text-xs hover:bg-[#f2ebe0] cursor-pointer transition-colors"
+                  <div className="space-y-1.5 pt-1">
+                    {mem.promises.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => togglePromise(mem.id, p.id)}
+                        className="w-full text-left flex items-center gap-2 rounded-xl px-3 py-2 text-xs hover:bg-[#f2ebe0] cursor-pointer transition-colors"
+                      >
+                        {p.done ? (
+                          <CheckCircle2 className="h-4 w-4 text-[#2f6f5e] shrink-0" />
+                        ) : (
+                          <Circle className="h-4 w-4 text-[#c8552e] shrink-0" />
+                        )}
+                        <span
+                          className={
+                            p.done ? "line-through text-[#8a7c71]" : "text-[#1f1916] font-medium"
+                          }
                         >
-                          {p.done ? (
-                            <CheckCircle2 className="h-4 w-4 text-[#2f6f5e] shrink-0" />
-                          ) : (
-                            <Circle className="h-4 w-4 text-[#c8552e] shrink-0" />
-                          )}
-                          <span
-                            className={
-                              p.done ? "line-through text-[#8a7c71]" : "text-[#1f1916] font-medium"
-                            }
-                          >
-                            {p.text}
-                          </span>
-                        </button>
-                      ))}
+                          {p.text}
+                        </span>
+                      </button>
+                    ))}
+                    <div className="flex gap-2 pt-1">
+                      <input
+                        value={newPromiseDrafts[mem.id] ?? ""}
+                        onChange={(e) =>
+                          setNewPromiseDrafts((prev) => ({ ...prev, [mem.id]: e.target.value }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            addPromise(mem.id, newPromiseDrafts[mem.id] ?? "");
+                            setNewPromiseDrafts((prev) => ({ ...prev, [mem.id]: "" }));
+                          }
+                        }}
+                        placeholder="Add a promise to remember..."
+                        className="flex-1 rounded-full border border-[#e6dac9] bg-[#faf6f0] px-3 py-1.5 text-xs focus:outline-none focus:border-[#c8552e]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addPromise(mem.id, newPromiseDrafts[mem.id] ?? "");
+                          setNewPromiseDrafts((prev) => ({ ...prev, [mem.id]: "" }));
+                        }}
+                        className="btn-secondary rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer"
+                      >
+                        Add
+                      </button>
                     </div>
-                  ) : null}
+                  </div>
                 </article>
               );
             })

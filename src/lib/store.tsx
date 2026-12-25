@@ -58,6 +58,8 @@ interface GharCallContextValue extends PersistedState {
   deleteMember: (memberId: string) => void;
   markCalledNow: (memberId: string) => void;
   addMemory: (memory: MemoryCard) => void;
+  deleteMemory: (memoryId: string) => void;
+  addPromise: (memoryId: string, text: string) => void;
   togglePromise: (memoryId: string, promiseId: string) => void;
   addStory: (story: FamilyStory) => void;
   addPostcard: (postcard: SavedPostcard) => void;
@@ -294,6 +296,32 @@ export function GharCallProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const deleteMemory = useCallback((memoryId: string) => {
+    setState((prev) => ({
+      ...prev,
+      memories: prev.memories.filter((m) => m.id !== memoryId),
+    }));
+  }, []);
+
+  const addPromise = useCallback((memoryId: string, text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    setState((prev) => ({
+      ...prev,
+      memories: prev.memories.map((mem) =>
+        mem.id === memoryId
+          ? {
+              ...mem,
+              promises: [
+                ...mem.promises,
+                { id: `p-${Date.now()}`, text: clean, done: false },
+              ],
+            }
+          : mem
+      ),
+    }));
+  }, []);
+
   const togglePromise = useCallback((memoryId: string, promiseId: string) => {
     setState((prev) => ({
       ...prev,
@@ -406,6 +434,8 @@ export function GharCallProvider({ children }: { children: ReactNode }) {
     deleteMember,
     markCalledNow,
     addMemory,
+    deleteMemory,
+    addPromise,
     togglePromise,
     addStory,
     addPostcard,
