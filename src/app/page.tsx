@@ -23,6 +23,7 @@ import { daysSince, formatRelativeDays, getLanguage } from "@/lib/languages";
 import { StatusBadge } from "@/components/StatusBadge";
 import { MemberModal } from "@/components/MemberModal";
 import { downloadCallReminderIcs } from "@/lib/ics";
+import { buildReasonBars } from "@/lib/prism-ui";
 
 const URGENCY_STYLES: Record<string, string> = {
   Urgent: "bg-[#fceae4] text-[#9b3412] border-[#f0c5b6]",
@@ -50,6 +51,7 @@ export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [expandedPrismId, setExpandedPrismId] = useState<string | null>(null);
 
   const ranked = useMemo(() => {
     return members
@@ -298,6 +300,47 @@ export default function HomePage() {
                         }}
                       />
                     </div>
+                    {(() => {
+                      const bars = buildReasonBars(priority?.reasonProbs, 3);
+                      if (!bars.length) return null;
+                      const isOpen = expandedPrismId === member.id;
+                      return (
+                        <div className="pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedPrismId(isOpen ? null : member.id)
+                            }
+                            className="text-[11px] font-medium text-[#8a7c71] hover:text-[#1f1916] cursor-pointer"
+                          >
+                            {isOpen ? "Hide Prism signals ▲" : "Why Prism scored this ▾"}
+                          </button>
+                          {isOpen ? (
+                            <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                              {bars.map((b) => (
+                                <div
+                                  key={b.key}
+                                  className="rounded-xl bg-[#faf6f0] border border-[#ede2d3] px-2.5 py-1.5"
+                                >
+                                  <div className="flex items-center justify-between text-[10px] text-[#5f534b]">
+                                    <span className="truncate">{b.label}</span>
+                                    <span className="font-semibold tabular-nums text-[#1f1916]">
+                                      {b.pct}%
+                                    </span>
+                                  </div>
+                                  <div className="mt-1 h-1 rounded-full bg-[#e6dac9] overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full bg-[#d98a1f]"
+                                      style={{ width: `${Math.min(100, b.pct)}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {latestMemory?.nextCallTopics?.length ? (

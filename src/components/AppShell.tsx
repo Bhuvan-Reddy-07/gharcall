@@ -145,7 +145,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             </p>
           </button>
           <p className="text-[10px] text-[#8a7c71] text-center">
-            Sarvam Year-End Hackathon · Call Family More
+            <a
+              href="https://github.com/Bhuvan-Reddy-07/gharcall"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#c8552e] underline-offset-2 hover:underline"
+            >
+              Open-source on GitHub
+            </a>{" "}
+            · Call Family More
           </p>
         </div>
       </aside>

@@ -42,3 +42,21 @@
   - `#9` **Doyinsola Samuel Alafe** — `52 pts` (stage=`building`, prods=`4`, days=`1`, posts=`1`)
   - `#10` **Gaurav Chintakunta** — `52 pts` (stage=`building`, prods=`5`, days=`1`, posts=`1`)
 
+## Snapshot — 2026-12-25 13:27 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `145` (+0 since last scan)
+- **Stages:** `none=6337`, `started=69`, `building=21`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`None`, stage=`none`, total=`0/100`, products=`[]`, days=`0`, posts=`0`
+- **Product adoption:** Sarvam 105B: 76, Saaras: 72, Bulbul: 71, Mayura / Sarvam Translate: 36, Sarvam Prism: 34, Document AI: 27, Token Factory: 12, Content Studio: 7, Dictate: 5, Voice Agents: 2, Cowork: 1
+- **Top active builders:**
+  - `#2` **Ariyan Bhakat** — `97 pts` (stage=`building`, prods=`7`, days=`1`, posts=`3`)
+  - `#1` **Samir Akbar Sayyad** — `97 pts` (stage=`started`, prods=`11`, days=`1`, posts=`3`)
+  - `#3` **shambhavi .** — `83 pts` (stage=`started`, prods=`9`, days=`1`, posts=`2`)
+  - `#4` **Aryan raj** — `83 pts` (stage=`started`, prods=`9`, days=`1`, posts=`2`)
+  - `#5` **Yash Chaturvedi** — `80 pts` (stage=`building`, prods=`6`, days=`1`, posts=`0`)
+  - `#6` **Ashutos Jain** — `79 pts` (stage=`building`, prods=`5`, days=`1`, posts=`1`)
+  - `#7` **Gaurav Chintakunta** — `79 pts` (stage=`building`, prods=`5`, days=`1`, posts=`1`)
+  - `#8` **Gourav R Shetty** — `78 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#9` **Aravind Nethi** — `78 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#10` **Abhimanyu.R.B** — `78 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+

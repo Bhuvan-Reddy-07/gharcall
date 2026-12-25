@@ -7,6 +7,8 @@ import {
 } from "@/lib/sarvam";
 import { getLanguage } from "@/lib/languages";
 
+export const maxDuration = 30;
+
 const MAX_DOC_BYTES = 8 * 1024 * 1024;
 
 export async function POST(req: Request) {

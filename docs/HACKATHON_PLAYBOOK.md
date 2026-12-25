@@ -18,16 +18,17 @@
 
 ---
 
-## 2. Exact 100-Point Leaderboard Formula (`10%` of Final Score)
+## 2. Exact Live Leaderboard Formula (Updated Dec 25, 13:27 IST — `10%` of Final Score)
 
-| Category | Rule | Cap | GharCall Plan |
-| :--- | :--- | :---: | :--- |
-| **Progress Stage** | `started=5`, `building=15`, `shipped=25` | **25 pts** | Hit `started` Dec 25, `building` Dec 26–27, `shipped` Dec 29 |
-| **Sarvam Products Used** | `10 pts × product` (checked in public GitHub code) | **30 pts** | **6/11 official products integrated!** (`Sarvam 105B`, `Sarvam Prism`, `Saaras`, `Bulbul`, `Mayura / Sarvam Translate`, `Document AI`) |
-| **Build Streak** | `3 pts × day` (public GitHub commits, IST days) | **15 pts** | 1 genuine meaningful commit every day: Dec 25, 26, 27, 28, 29 |
-| **Social Posts** | `10 pts × post` (approved via Wall form) | **20 pts** | 2 high-signal posts tagging **`@SarvamAI` AND `@SarvamForDevs`** + **`#SarvamYearEndHackathon`** |
-| **Product Feedback** | One-time detailed feedback form | **10 pts** | Submit real latency/edge-case report via https://tally.so/r/EqK2bo |
-| **TOTAL** | | **100 pts** | **Target: 100 / 100** |
+| Category | Live Rule | GharCall Potential |
+| :--- | :--- | :--- |
+| **Progress Stage** | `started=10`, `building=30`, `shipped=50` | **50 pts** (`building=30` today!) |
+| **Sarvam Products Used** | First `3 × 10 = 30`, every extra product `+5` *(no cap!)* | **45 pts** (`6` official products wired!) |
+| **Build Streak** | `5 pts × max 5 days` + **`+15` full-streak bonus** | **40 pts** (commit & push Dec 25–29) |
+| **Languages Supported** | `2 pts × language` (capped at `10` languages) | **20 pts** (**12+ Indian languages** w/ Bulbul v4 Flash!) |
+| **Quality Bonuses** | `live=+10`, `demo=+10`, `readme=+5` | **25 pts** (README done; deploy + demo video left) |
+| **Social Posts** | `4 pts × post`, up to **`5` posts/day** (`@SarvamAI` + `@SarvamForDevs` + `#SarvamYearEndHackathon`) | **20+ pts/day** |
+| **Product Feedback** | One-time via https://tally.so/r/EqK2bo | **10 pts** |
 
 *The other **90%** comes from Sarvam judges reviewing every final submission (announced on Discord before Dec 30 midnight).*
 
