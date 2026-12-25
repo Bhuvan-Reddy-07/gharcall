@@ -78,3 +78,39 @@
   - `#9` **Kunal** — `169 pts` (stage=`building`, prods=`6`, days=`1`, posts=`4`)
   - `#10` **Madhulatha Mandarapu** — `169 pts` (stage=`building`, prods=`7`, days=`1`, posts=`0`)
 
+## Snapshot — 2026-12-25 19:17 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `564` (+99 since last scan)
+- **Stages:** `none=6027`, `started=308`, `building=92`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`None`, stage=`none`, total=`0/100`, products=`[]`, days=`0`, posts=`0`
+- **Product adoption:** Sarvam 105B: 340, Bulbul: 318, Saaras: 316, Mayura / Sarvam Translate: 145, Sarvam Prism: 135, Document AI: 128, Token Factory: 43, Dictate: 33, Content Studio: 23, Voice Agents: 10, Cowork: 2
+- **Top active builders:**
+  - `#1` **shambhavi .** — `209 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#2` **Mokshit Sharma** — `207 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#3` **pragnesh** — `204 pts` (stage=`building`, prods=`10`, days=`1`, posts=`4`)
+  - `#4` **Ariyan Bhakat** — `193 pts` (stage=`building`, prods=`9`, days=`1`, posts=`4`)
+  - `#5` **Paramvir Singh** — `192 pts` (stage=`building`, prods=`8`, days=`1`, posts=`4`)
+  - `#7` **Sheik Shareef** — `190 pts` (stage=`building`, prods=`9`, days=`1`, posts=`5`)
+  - `#6` **Aryan raj** — `190 pts` (stage=`building`, prods=`9`, days=`1`, posts=`2`)
+  - `#8` **Aditya Vikram Singh** — `189 pts` (stage=`building`, prods=`8`, days=`1`, posts=`5`)
+  - `#9` **Harshavardhan Chandragiri** — `188 pts` (stage=`building`, prods=`7`, days=`1`, posts=`5`)
+  - `#10` **Samir Akbar Sayyad** — `185 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+
+## Snapshot — 2026-12-25 19:27 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `564` (+0 since last scan)
+- **Stages:** `none=6027`, `started=308`, `building=92`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`None`, stage=`none`, total=`0/100`, products=`[]`, days=`0`, posts=`0`
+- **Product adoption:** Sarvam 105B: 340, Bulbul: 318, Saaras: 316, Mayura / Sarvam Translate: 145, Sarvam Prism: 135, Document AI: 128, Token Factory: 43, Dictate: 33, Content Studio: 23, Voice Agents: 10, Cowork: 2
+- **Top active builders:**
+  - `#1` **shambhavi .** — `209 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#2` **Mokshit Sharma** — `207 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#3` **pragnesh** — `204 pts` (stage=`building`, prods=`10`, days=`1`, posts=`4`)
+  - `#4` **Ariyan Bhakat** — `193 pts` (stage=`building`, prods=`9`, days=`1`, posts=`4`)
+  - `#5` **Paramvir Singh** — `192 pts` (stage=`building`, prods=`8`, days=`1`, posts=`4`)
+  - `#7` **Sheik Shareef** — `190 pts` (stage=`building`, prods=`9`, days=`1`, posts=`5`)
+  - `#6` **Aryan raj** — `190 pts` (stage=`building`, prods=`9`, days=`1`, posts=`2`)
+  - `#8` **Aditya Vikram Singh** — `189 pts` (stage=`building`, prods=`8`, days=`1`, posts=`5`)
+  - `#9` **Harshavardhan Chandragiri** — `188 pts` (stage=`building`, prods=`7`, days=`1`, posts=`5`)
+  - `#10` **Samir Akbar Sayyad** — `185 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+

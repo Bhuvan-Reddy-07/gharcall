@@ -15,12 +15,14 @@ export async function POST(req: Request) {
       memberName?: string;
       relation?: string;
       language?: string;
+      model?: string;
     };
 
     const transcript = (body.transcript ?? "").trim();
     const memberName = (body.memberName ?? "Family").trim().slice(0, 60);
     const relation = (body.relation ?? "Relative").trim().slice(0, 40);
     const language = (body.language ?? "hi-IN").trim();
+    const model = (body.model ?? "sarvam-105b-conversations").trim();
 
     if (!transcript) {
       return NextResponse.json(
@@ -40,6 +42,7 @@ export async function POST(req: Request) {
       memberName,
       relation,
       language,
+      model,
     });
 
     return NextResponse.json({ ...result, dataSource: "live" });

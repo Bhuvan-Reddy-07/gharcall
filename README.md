@@ -3,7 +3,7 @@
 > **Sarvam AI Year-End Hackathon 2026 · Track: Resolution 06 — Call Family More**  
 > **Live Demo:** https://gharcall.vercel.app/ · **12+ Indian Languages** · Built to turn fast regional-language voice notes, handwritten slips from home, and busy student schedules into warm, consistent family connections — strictly **₹0 to run**.
 
-![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-6%20Products-C8552E?style=flat-square)
+![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-7%20Products-C8552E?style=flat-square)
 ![Languages](https://img.shields.io/badge/Indian%20Languages-12%2B%20Voice%20%2F%2017%20Text-D98A1F?style=flat-square)
 ![Cost](https://img.shields.io/badge/Hosting%20%26%20DB-%E2%82%B90%20Free%20Tier-2F6F5E?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16%20App%20Router-1F1916?style=flat-square)
@@ -20,6 +20,7 @@ Most "call family more" reminders fail because they are dumb alarms. When studen
 | :--- | :--- | :--- |
 | **Saaras v4** | `POST /speech-to-text` (`saaras:v4`) | Transcribes 22 Indian languages & code-mixed voice notes (`codemix`, `transcribe`, `translate`, `translit`, `verbatim`) — verified `458 ms` round-trip Telugu. |
 | **Sarvam 105B** | `POST /v2/chat/completions` (`sarvam-105b-conversations`) | Extracts structured Memory Cards: summary, health mentions, open promises, dates, mood, and warm next-call talking points (`282 ms`, 0 reasoning tokens). |
+| **Token Factory** | `POST /v2/chat/completions` (`gemma4`, `qwen38-27b`, `glm5.3-flash`) | Lets users swap between sovereign Sarvam 105B and Sarvam-hosted open-weight models for extraction comparison (`475–636 ms`). |
 | **Sarvam Prism** | `POST /v2/systemone` (`sarvam-prism`) | Computes calibrated `call_today` probabilities, urgency scores, and top reach-out reasons per family member (`176 ms`, 0 output tokens). |
 | **Mayura v1 + Sarvam Translate** | `POST /translate` (`mayura:v1`, `sarvam-translate:v1`) | Side-by-side comparison of warm colloquial speech vs. formal textbook translation across Indian languages (`822–1464 ms`). |
 | **Bulbul v4 Flash** | `POST /text-to-speech` (`bulbul:v4-flash`, `bulbul:v3` fallback) | Expressive WAV Voice Postcards & spoken digests using verified regional persona voices across 12 languages including Assamese (`993 ms`). |

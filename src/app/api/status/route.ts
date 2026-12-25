@@ -13,6 +13,7 @@ export async function GET(req: Request) {
     models: {
       saaras: "saaras:v4",
       sarvam105b: "sarvam-105b-conversations",
+      tokenFactory: "gemma4 / qwen38-27b / glm5.3-flash",
       prism: "sarvam-prism",
       mayura: "mayura:v1 / sarvam-translate:v1",
       bulbul: "bulbul:v4-flash (v3 fallback)",

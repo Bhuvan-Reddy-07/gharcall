@@ -168,12 +168,12 @@ export default function HomePage() {
 
         <div className="paper-card rounded-2xl p-4">
           <p className="text-[11px] uppercase tracking-wider text-[#8a7c71] font-medium">
-            Sarvam Models
+            Sarvam Products
           </p>
           <p className="font-display text-3xl font-semibold text-[#2f6f5e] mt-1 tabular-nums">
-            6
+            7
           </p>
-          <p className="text-xs text-[#6f6157] mt-0.5">Voice, Vision, Prism & LLM</p>
+          <p className="text-xs text-[#6f6157] mt-0.5">Voice, Vision, Prism & TF</p>
         </div>
       </section>
 

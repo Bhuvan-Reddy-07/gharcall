@@ -58,6 +58,7 @@ export default function VoiceLogPage() {
   const [memberId, setMemberId] = useState(members[0]?.id ?? "");
   const [languageCode, setLanguageCode] = useState(members[0]?.language ?? "te-IN");
   const [mode, setMode] = useState<"codemix" | "transcribe" | "translate" | "verbatim" | "translit">("codemix");
+  const [extractModel, setExtractModel] = useState<string>("sarvam-105b-conversations");
   const [transcript, setTranscript] = useState("");
   const [sttSource, setSttSource] = useState<DataSource | null>(null);
   const [sttModel, setSttModel] = useState("");
@@ -199,6 +200,7 @@ export default function VoiceLogPage() {
           memberName: selectedMember.name,
           relation: selectedMember.relation,
           language: languageCode,
+          model: extractModel,
         }),
       });
 
@@ -208,7 +210,11 @@ export default function VoiceLogPage() {
       }
 
       setExtracted(json);
-      if (json.dataSource === "live") recordApiCall("sarvam105b");
+      if (json.dataSource === "live") {
+        recordApiCall(
+          extractModel === "sarvam-105b-conversations" ? "sarvam105b" : "tokenFactory"
+        );
+      }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Could not extract memory card.");
     } finally {
@@ -265,7 +271,7 @@ export default function VoiceLogPage() {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-[#c8552e]">
-          Saaras v4 + Sarvam 105B
+          Saaras v4 + Sarvam 105B / Token Factory
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#1f1916] mt-1">
           Voice Memory Log
@@ -462,19 +468,32 @@ export default function VoiceLogPage() {
             Also preserve as a Family Story card
           </label>
 
-          <button
-            type="button"
-            disabled={busyExtract || !transcript.trim()}
-            onClick={() => void handleExtract()}
-            className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            {busyExtract ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4" />
-            )}
-            Extract Memory Card (Sarvam 105B)
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={extractModel}
+              onChange={(e) => setExtractModel(e.target.value)}
+              aria-label="Extraction model"
+              className="rounded-full border border-[#e6dac9] bg-[#faf6f0] px-3.5 py-2 text-xs font-medium text-[#1f1916]"
+            >
+              <option value="sarvam-105b-conversations">Sarvam 105B (~282ms)</option>
+              <option value="gemma4">Gemma 4 · Token Factory (~475ms)</option>
+              <option value="qwen38-27b">Qwen 3.8 27B · Token Factory (~492ms)</option>
+              <option value="glm5.3-flash">GLM 5.3 Flash · Token Factory (~636ms)</option>
+            </select>
+            <button
+              type="button"
+              disabled={busyExtract || !transcript.trim()}
+              onClick={() => void handleExtract()}
+              className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold cursor-pointer"
+            >
+              {busyExtract ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Sparkles className="h-4 w-4" />
+              )}
+              Extract Memory Card
+            </button>
+          </div>
         </div>
 
         {saveAsStory ? (

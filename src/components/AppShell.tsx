@@ -29,6 +29,7 @@ const NAV_ITEMS = [
 const MODEL_META = [
   { key: "saaras", name: "Saaras v4", role: "Multilingual & code-mix STT" },
   { key: "sarvam105b", name: "Sarvam 105B", role: "Family memory extraction" },
+  { key: "tokenFactory", name: "Token Factory", role: "Gemma 4 / Qwen 3.8 / GLM 5.3" },
   { key: "prism", name: "Sarvam Prism", role: "Call urgency probability" },
   { key: "mayura", name: "Mayura v1 + Translate", role: "Colloquial & formal Indic" },
   { key: "bulbul", name: "Bulbul v4 Flash", role: "Expressive voice postcards" },
@@ -141,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <KeyRound className="h-3.5 w-3.5 text-[#8a7c71]" />
             </div>
             <p className="text-[11px] text-[#5f534b] tabular-nums">
-              6 Sarvam models wired · {apiCalls.total} calls this session
+              7 Sarvam products wired · {apiCalls.total} calls this session
             </p>
           </button>
           <p className="text-[10px] text-[#8a7c71] text-center">
@@ -285,7 +286,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="paper-card rounded-2xl p-4 mb-4">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-semibold uppercase tracking-wide text-[#5f534b]">
-                  6 Integrated Sarvam Products
+                  7 Integrated Sarvam Products
                 </span>
                 <span className="text-[11px] text-[#8a7c71] tabular-nums">
                   {apiCalls.total} live calls

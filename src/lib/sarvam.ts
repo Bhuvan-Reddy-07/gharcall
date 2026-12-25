@@ -119,14 +119,50 @@ function stripCodeFences(text: string): string {
     .trim();
 }
 
+export const EXTRACT_MODELS = [
+  {
+    id: "sarvam-105b-conversations",
+    label: "Sarvam 105B Conversations",
+    provider: "Sarvam 105B",
+    badge: "Default · ~282 ms",
+  },
+  {
+    id: "gemma4",
+    label: "Gemma 4 (Token Factory)",
+    provider: "Token Factory",
+    badge: "Open-weight · ~475 ms",
+  },
+  {
+    id: "qwen38-27b",
+    label: "Qwen 3.8 27B (Token Factory)",
+    provider: "Token Factory",
+    badge: "Open-weight · ~492 ms",
+  },
+  {
+    id: "glm5.3-flash",
+    label: "GLM 5.3 Flash (Token Factory)",
+    provider: "Token Factory",
+    badge: "Open-weight · ~636 ms",
+  },
+] as const;
+
+export type ExtractModelId = (typeof EXTRACT_MODELS)[number]["id"];
+
+export function resolveExtractModel(requested?: string): ExtractModelId {
+  const match = EXTRACT_MODELS.find((m) => m.id === requested);
+  return match ? match.id : "sarvam-105b-conversations";
+}
+
 export async function sarvamChatExtract(params: {
   apiKey: string;
   transcript: string;
   memberName: string;
   relation: string;
   language: string;
+  model?: string;
 }): Promise<ExtractedMemoryPayload> {
   const { apiKey, transcript, memberName, relation, language } = params;
+  const chosenModel = resolveExtractModel(params.model);
   const langLabel = getLanguage(language).label;
 
   const systemPrompt = `You are GharCall, a caring Indian family memory assistant.
@@ -149,8 +185,8 @@ Return ONLY valid JSON (no markdown, no prose) with this exact schema:
       "api-subscription-key": apiKey,
     },
     body: JSON.stringify({
-      // sarvam-105b-conversations returns direct JSON in ~280ms with 0 reasoning-token waste
-      model: "sarvam-105b-conversations",
+      // Defaults to sarvam-105b-conversations (~282ms); also supports Token Factory open-weights
+      model: chosenModel,
       temperature: 0.2,
       max_tokens: 550,
       messages: [
@@ -196,7 +232,7 @@ Return ONLY valid JSON (no markdown, no prose) with this exact schema:
       ? parsed.nextCallTopics.map(String).filter(Boolean).slice(0, 5)
       : ["Ask how their week has been going"],
     mood,
-    modelUsed: data.model ?? "sarvam-105b-conversations",
+    modelUsed: data.model ?? chosenModel,
   };
 }
 
