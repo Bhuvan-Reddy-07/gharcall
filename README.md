@@ -1,9 +1,10 @@
 # GharCall — Never miss a call home
 
 > **Sarvam AI Year-End Hackathon 2026 · Track: Resolution 06 — Call Family More**  
-> Built to turn fast regional-language voice notes, handwritten slips from home, and busy student schedules into warm, consistent family connections — strictly **₹0 to run**.
+> **Live Demo:** https://gharcall.vercel.app/ · **12+ Indian Languages** · Built to turn fast regional-language voice notes, handwritten slips from home, and busy student schedules into warm, consistent family connections — strictly **₹0 to run**.
 
 ![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-6%20Products-C8552E?style=flat-square)
+![Languages](https://img.shields.io/badge/Indian%20Languages-12%2B%20Voice%20%2F%2017%20Text-D98A1F?style=flat-square)
 ![Cost](https://img.shields.io/badge/Hosting%20%26%20DB-%E2%82%B90%20Free%20Tier-2F6F5E?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16%20App%20Router-1F1916?style=flat-square)
 
@@ -42,6 +43,8 @@ flowchart LR
 ```
 
 - **Zero API key leakage:** All Sarvam requests go through server-side Next.js routes (`/api/*`). Optional session BYOK keys are held purely in React RAM (never saved to `localStorage`, cookies, or logs).
+- **12+ Indian languages with verified `bulbul:v4-flash` regional voices:** Hindi (`hi-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Bengali (`bn-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Punjabi (`pa-IN`), Odia (`od-IN`), Assamese (`as-IN`), and Indian English (`en-IN`) — plus formal translation support for Sanskrit, Nepali, Maithili, Konkani, and Urdu (**17 languages total**).
+- **Extra craft features:** Expandable **Sarvam Prism** calibrated reason-probability bars, one-click RFC 5545 **`.ics` Call-Home reminders** with embedded talking points, and printable XSS-safe **bilingual Family Story Keepsake Cards**.
 - **Transparent Demo Mode:** Without an API key, GharCall honestly displays **`Sample Preview`** badges so judges can explore every workflow immediately with realistic Indian family data. Add a free `SARVAM_API_KEY` from [indus.sarvam.ai](https://indus.sarvam.ai/) to switch every flow to **`Live Sarvam API`**.
 - **Strict Credit Protection:** Audio capped at 30s / 8 MB, TTS capped at 600 chars, live per-model session call counter built into the API Status Drawer.
 

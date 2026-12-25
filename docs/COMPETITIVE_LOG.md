@@ -60,3 +60,21 @@
   - `#9` **Aravind Nethi** — `78 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
   - `#10` **Abhimanyu.R.B** — `78 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
 
+## Snapshot — 2026-12-25 17:09 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `465` (+320 since last scan)
+- **Stages:** `none=6117`, `started=246`, `building=64`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`None`, stage=`none`, total=`0/100`, products=`[]`, days=`0`, posts=`0`
+- **Product adoption:** Sarvam 105B: 258, Saaras: 243, Bulbul: 238, Document AI: 91, Mayura / Sarvam Translate: 89, Sarvam Prism: 88, Token Factory: 23, Dictate: 12, Content Studio: 11, Voice Agents: 6
+- **Top active builders:**
+  - `#1` **shambhavi .** — `209 pts` (stage=`building`, prods=`10`, days=`1`, posts=`5`)
+  - `#2` **Aryan raj** — `190 pts` (stage=`building`, prods=`9`, days=`1`, posts=`2`)
+  - `#3` **Soham Banerjee** — `179 pts` (stage=`building`, prods=`6`, days=`1`, posts=`4`)
+  - `#4` **Ariyan Bhakat** — `176 pts` (stage=`building`, prods=`6`, days=`1`, posts=`4`)
+  - `#5` **Manikanta Boda** — `172 pts` (stage=`building`, prods=`7`, days=`1`, posts=`3`)
+  - `#6` **Mriganka Dey** — `172 pts` (stage=`building`, prods=`6`, days=`1`, posts=`2`)
+  - `#7` **Ashutos Jain** — `170 pts` (stage=`building`, prods=`5`, days=`1`, posts=`4`)
+  - `#8` **Sheik Shareef** — `169 pts` (stage=`building`, prods=`5`, days=`1`, posts=`5`)
+  - `#9` **Kunal** — `169 pts` (stage=`building`, prods=`6`, days=`1`, posts=`4`)
+  - `#10` **Madhulatha Mandarapu** — `169 pts` (stage=`building`, prods=`7`, days=`1`, posts=`0`)
+
