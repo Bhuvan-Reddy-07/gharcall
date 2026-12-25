@@ -24,3 +24,21 @@
 - **Product adoption:** none logged yet across the field
 - **Top active builders:** nobody has approved points yet — huge first-mover window!
 
+## Snapshot — 2026-12-25 11:57 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `145` (+145 since last scan)
+- **Stages:** `none=6337`, `started=69`, `building=21`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`None`, stage=`none`, total=`0/100`, products=`[]`, days=`0`, posts=`0`
+- **Product adoption:** Sarvam 105B: 76, Saaras: 72, Bulbul: 71, Mayura / Sarvam Translate: 36, Sarvam Prism: 34, Document AI: 27, Token Factory: 12, Content Studio: 7, Dictate: 5, Voice Agents: 2
+- **Top active builders:**
+  - `#1` **Ariyan Bhakat** — `60 pts` (stage=`building`, prods=`7`, days=`1`, posts=`3`)
+  - `#2` **Abdul Aziz Setiawan** — `58 pts` (stage=`started`, prods=`4`, days=`1`, posts=`5`)
+  - `#3` **Sheik Shareef** — `58 pts` (stage=`started`, prods=`4`, days=`1`, posts=`5`)
+  - `#4` **Abhimanyu.R.B** — `56 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#5` **Aravind Nethi** — `56 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#6` **Gourav R Shetty** — `56 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#7` **Mayurdhvajsinh Jadeja** — `56 pts` (stage=`building`, prods=`4`, days=`1`, posts=`2`)
+  - `#8` **Ashutos Jain** — `52 pts` (stage=`building`, prods=`5`, days=`1`, posts=`1`)
+  - `#9` **Doyinsola Samuel Alafe** — `52 pts` (stage=`building`, prods=`4`, days=`1`, posts=`1`)
+  - `#10` **Gaurav Chintakunta** — `52 pts` (stage=`building`, prods=`5`, days=`1`, posts=`1`)
+
