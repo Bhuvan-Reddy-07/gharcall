@@ -28,6 +28,20 @@ Most "call family more" reminders fail because they are dumb alarms. When studen
 
 ---
 
+## Live Product Showcase
+
+| Call Circle & Sarvam Prism (`176 ms`) | Voice Memory Log (`Saaras v4` + `105B` / Token Factory) |
+| :---: | :---: |
+| ![Call Circle with Sarvam Prism](docs/screenshots/call-circle.webp) | ![Voice Log extraction](docs/screenshots/voice-log.webp) |
+
+| Warm `Mayura v1` vs Formal + `Bulbul v4 Flash` | Family Vault & Printable Bilingual Keepsakes |
+| :---: | :---: |
+| ![Voice Postcard Studio](docs/screenshots/voice-postcard.webp) | ![Family Vault Stories](docs/screenshots/family-vault.webp) |
+
+> Watch the **[96-second narrated demo video](https://gharcall.vercel.app/gharcall-demo.mp4)** — voiced entirely by Sarvam's own `bulbul:v4-flash` (`aparna_en_companion` + live `kavitha_te_conversation` Telugu postcard!).
+
+---
+
 ## Architecture
 
 ```mermaid

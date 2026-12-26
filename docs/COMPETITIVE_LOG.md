@@ -139,3 +139,26 @@
   2. **Product depth:** GharCall ships **7 verified Sarvam products** (adding **Token Factory** open-weights + **`embeddinggemma-2`** cross-lingual semantic search) vs 6.
   3. **Polish & assets:** Live **96s `bulbul:v4-flash`-narrated demo video**, **installable PWA**, **RFC 5545 `.ics` talking-point reminders**, and **printable A5 bilingual Family Story Keepsake Cards**.
 
+## Snapshot — 2026-12-26 11:47 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1167` (+113 since last scan)
+- **Stages:** `none=5458`, `started=732`, `building=237`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`55`, stage=`building`, total=`201/100`, products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Mayura / Sarvam Translate', 'Document AI']`, days=`2`, posts=`5`
+- **Product adoption:** Sarvam 105B: 856, Bulbul: 782, Saaras: 768, Mayura / Sarvam Translate: 449, Sarvam Prism: 401, Document AI: 328, Token Factory: 175, Dictate: 134, Content Studio: 86, Voice Agents: 54, Cowork: 21
+- **Top active builders:**
+  - `#1` **shambhavi .** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#2` **Bollavaram Sandeep Kumar** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#3` **VEERABABU JAKKULA** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#4` **SHAIK KHADEER BASHA** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#5` **Kunal** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#6` **Aditya Vikram Singh** — `244 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+  - `#7` **Paramvir Singh** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+  - `#8` **Manikanta Boda** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+  - `#9` **Akshat Gaikar** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+  - `#10` **Mokshit Sharma** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+
+### Competitor Watch — `GharAana` (2026-12-26 11:47 IST)
+- **`GharAana`** (posted on `r/AI_India`): Voice-first family ledger where grandparents tap a link and speak in regional languages so relatives hear updates in their own language.
+- **Combined `Call Family More` landscape:** `Roz` (bot check-in) + `GharAana` (async family bulletin ledger) vs **`GharCall`** (gets *humans* calling parents more via Prism urgency + `.ics` talking-point reminders + open promises + 7 Sarvam products incl. `embeddinggemma-2` cross-lingual search + Mayura vs Formal side-by-side + printable A5 bilingual keepsakes + Bulbul-narrated demo video).
+- **Planned Day 3 counter-move (Dec 27):** Add zero-login **`/parent`** giant-button voice reply page so elders also get the 1-tap no-app warmth inside GharCall!
+
