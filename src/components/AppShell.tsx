@@ -75,6 +75,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     URL.revokeObjectURL(url);
   };
 
+  if (pathname === "/parent") {
+    return <main className="min-h-screen">{children}</main>;
+  }
+
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}

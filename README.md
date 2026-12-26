@@ -59,7 +59,7 @@ flowchart LR
 
 - **Zero API key leakage:** All Sarvam requests go through server-side Next.js routes (`/api/*`). Optional session BYOK keys are held purely in React RAM (never saved to `localStorage`, cookies, or logs).
 - **12+ Indian languages with verified `bulbul:v4-flash` regional voices:** Hindi (`hi-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Bengali (`bn-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Punjabi (`pa-IN`), Odia (`od-IN`), Assamese (`as-IN`), and Indian English (`en-IN`) — plus formal translation support for Sanskrit, Nepali, Maithili, Konkani, and Urdu (**17 languages total**).
-- **Extra craft features:** Expandable **Sarvam Prism** calibrated reason-probability bars, one-click RFC 5545 **`.ics` Call-Home reminders** with embedded talking points, and printable XSS-safe **bilingual Family Story Keepsake Cards**.
+- **Extra craft features:** Zero-login elder-friendly **`/parent` Tap-and-Speak Mode** across **12 Indian languages** (giant 144px mic button, spoken greeting & confirmation, 1-tap WhatsApp reply), expandable **Sarvam Prism** calibrated reason-probability bars, one-click RFC 5545 **`.ics` Call-Home reminders** with embedded talking points, and printable XSS-safe **bilingual Family Story Keepsake Cards**.
 - **Transparent Demo Mode:** Without an API key, GharCall honestly displays **`Sample Preview`** badges so judges can explore every workflow immediately with realistic Indian family data. Add a free `SARVAM_API_KEY` from [indus.sarvam.ai](https://indus.sarvam.ai/) to switch every flow to **`Live Sarvam API`**.
 - **Strict Credit Protection:** Audio capped at 30s / 8 MB, TTS capped at 600 chars, live per-model session call counter built into the API Status Drawer.
 

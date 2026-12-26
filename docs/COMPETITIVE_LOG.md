@@ -162,3 +162,21 @@
 - **Combined `Call Family More` landscape:** `Roz` (bot check-in) + `GharAana` (async family bulletin ledger) vs **`GharCall`** (gets *humans* calling parents more via Prism urgency + `.ics` talking-point reminders + open promises + 7 Sarvam products incl. `embeddinggemma-2` cross-lingual search + Mayura vs Formal side-by-side + printable A5 bilingual keepsakes + Bulbul-narrated demo video).
 - **Planned Day 3 counter-move (Dec 27):** Add zero-login **`/parent`** giant-button voice reply page so elders also get the 1-tap no-app warmth inside GharCall!
 
+## Snapshot — 2026-12-26 14:17 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1190` (+23 since last scan)
+- **Stages:** `none=5436`, `started=707`, `building=284`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`85`, stage=`building`, total=`201/100`, products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Mayura / Sarvam Translate', 'Document AI']`, days=`2`, posts=`5`
+- **Product adoption:** Sarvam 105B: 879, Bulbul: 806, Saaras: 798, Mayura / Sarvam Translate: 475, Sarvam Prism: 425, Document AI: 347, Token Factory: 192, Dictate: 160, Content Studio: 101, Voice Agents: 66, Cowork: 33
+- **Top active builders:**
+  - `#1` **shambhavi .** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#2` **Bollavaram Sandeep Kumar** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#3` **VEERABABU JAKKULA** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#4` **Paramvir Singh** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#5` **Mokshit Sharma** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#6` **SHAIK KHADEER BASHA** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#7` **Mayurdhvajsinh Jadeja** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#8` **Kunal** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#9` **Aditya Vikram Singh** — `244 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+  - `#10` **Manikanta Boda** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
+

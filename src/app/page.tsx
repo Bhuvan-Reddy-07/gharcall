@@ -389,6 +389,14 @@ export default function HomePage() {
                       Remind (.ics)
                     </button>
                     <Link
+                      href={`/parent?name=${encodeURIComponent(member.name)}&lang=${encodeURIComponent(member.language)}`}
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
+                      title="Open zero-login giant-button voice reply page for elders"
+                    >
+                      <Mic className="h-3.5 w-3.5 text-[#c8552e]" />
+                      Parent link
+                    </Link>
+                    <Link
                       href={`/postcard?member=${member.id}`}
                       className="ml-auto text-xs font-medium text-[#c8552e] hover:underline inline-flex items-center gap-1"
                     >
