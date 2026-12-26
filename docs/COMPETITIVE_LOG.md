@@ -203,3 +203,21 @@
 - **Approved movement:** `Dictate` cleared (`prods: 50 → 55`), `qp` rose `36 → 37`, total `201 → 207 pts` (`#118` out of `1,256` active). All 5 Day-2 X posts (`+20 pts`) still pending review → projected **`227 pts`**.
 - **Final submission link:** Still not posted on `/year-end-hackathon` or `/faq`.
 
+## Snapshot — 2026-12-27 02:18 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1375` (+119 since last scan)
+- **Stages:** `none=5187`, `started=358`, `building=882`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`164`, stage=`building`, total=`207 pts` (`prods=55`, `pts=20`, `days=2`, `cp=10`, `xp=45`, `qp=37`), products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Dictate', 'Mayura / Sarvam Translate', 'Document AI']`, posts=`5`
+- **Product adoption:** Sarvam 105B: 1127, Bulbul: 1054, Saaras: 1043, Mayura / Sarvam Translate: 668, Sarvam Prism: 571, Document AI: 508, Token Factory: 295, Dictate: 265, Content Studio: 163, Voice Agents: 130, Cowork: 66
+- **Top active builders:**
+  - `#1` **shambhavi .** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#2` **Bollavaram Sandeep Kumar** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#3` **VEERABABU JAKKULA** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#4` **Paramvir Singh** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#5` **Ashmit Kumar Nayak** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#6` **Manikanta Boda** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#7` **Mokshit Sharma** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#8` **SHAIK KHADEER BASHA** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#9` **Bhavdeep** — `247 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#10` **Mitun Manav G Y** — `247 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+

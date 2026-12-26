@@ -16,6 +16,7 @@ import {
 import { useGharCall } from "@/lib/store";
 import { INDIAN_LANGUAGES, formatRelativeDays, getLanguage } from "@/lib/languages";
 import { downloadStoryKeepsake } from "@/lib/keepsake";
+import { computeCareInsights } from "@/lib/stats";
 import { StatusBadge } from "@/components/StatusBadge";
 import { AudioPlayer } from "@/components/AudioPlayer";
 
@@ -147,6 +148,17 @@ export default function VaultPage() {
     );
   }, [stories, q, semanticScores]);
 
+  const insights = useMemo(
+    () =>
+      computeCareInsights({
+        members,
+        memories,
+        storiesCount: stories.length,
+        nowMs,
+      }),
+    [members, memories, stories.length, nowMs]
+  );
+
   const TABS: { key: TabKey; label: string }[] = [
     { key: "all", label: `All Memories (${memories.length})` },
     { key: "promises", label: "Promises" },
@@ -209,6 +221,48 @@ export default function VaultPage() {
               Ranked by {semanticLabel} ({Object.keys(semanticScores ?? {}).length} matches)
             </span>
           ) : null}
+        </div>
+      </div>
+
+      {/* Care Insights Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="paper-card rounded-2xl p-3.5">
+          <p className="text-[10px] uppercase tracking-wider text-[#8a7c71] font-semibold">
+            Promises Kept
+          </p>
+          <p className="font-display text-2xl font-semibold text-[#2f6f5e] mt-0.5 tabular-nums">
+            {insights.keptPct}%
+          </p>
+          <p className="text-[11px] text-[#6f6157] tabular-nums">
+            {insights.promisesKept} of {insights.promisesTotal} fulfilled
+          </p>
+        </div>
+        <div className="paper-card rounded-2xl p-3.5">
+          <p className="text-[10px] uppercase tracking-wider text-[#8a7c71] font-semibold">
+            Health Details
+          </p>
+          <p className="font-display text-2xl font-semibold text-[#c8552e] mt-0.5 tabular-nums">
+            {insights.healthCount}
+          </p>
+          <p className="text-[11px] text-[#6f6157]">Medicines & checkups</p>
+        </div>
+        <div className="paper-card rounded-2xl p-3.5">
+          <p className="text-[10px] uppercase tracking-wider text-[#8a7c71] font-semibold">
+            Active Languages
+          </p>
+          <p className="font-display text-2xl font-semibold text-[#1f1916] mt-0.5 tabular-nums">
+            {insights.activeLanguages.length}
+          </p>
+          <p className="text-[11px] text-[#6f6157]">Across your Call Circle</p>
+        </div>
+        <div className="paper-card rounded-2xl p-3.5">
+          <p className="text-[10px] uppercase tracking-wider text-[#8a7c71] font-semibold">
+            Stories Preserved
+          </p>
+          <p className="font-display text-2xl font-semibold text-[#5b5f97] mt-0.5 tabular-nums">
+            {insights.storiesCount}
+          </p>
+          <p className="text-[11px] text-[#6f6157]">Printable A5 keepsakes</p>
         </div>
       </div>
 
