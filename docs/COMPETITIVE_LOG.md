@@ -180,3 +180,26 @@
   - `#9` **Aditya Vikram Singh** — `244 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
   - `#10` **Manikanta Boda** — `242 pts` (stage=`building`, prods=`10`, days=`2`, posts=`10`)
 
+## Snapshot — 2026-12-26 20:18 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1256` (+66 since last scan)
+- **Stages:** `none=5352`, `started=496`, `building=579`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`118`, stage=`building`, total=`207/100`, products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Dictate', 'Mayura / Sarvam Translate', 'Document AI']`, days=`2`, posts=`5`
+- **Product adoption:** Sarvam 105B: 972, Bulbul: 897, Saaras: 890, Mayura / Sarvam Translate: 548, Sarvam Prism: 484, Document AI: 416, Token Factory: 239, Dictate: 205, Content Studio: 128, Voice Agents: 95, Cowork: 46
+- **Top active builders:**
+  - `#1` **shambhavi .** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#2` **Bollavaram Sandeep Kumar** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#3` **VEERABABU JAKKULA** — `249 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#4` **Paramvir Singh** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#5` **Manikanta Boda** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#6` **Mokshit Sharma** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#7` **SHAIK KHADEER BASHA** — `248 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#8` **Mayurdhvajsinh Jadeja** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#9` **Abdul Aziz Setiawan** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+  - `#10` **Kunal** — `246 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
+
+### New Competitive Note (2026-12-26 20:18 IST)
+- **Antu (DEV.to — Resolution 06):** AI Antakshari host using Saaras + chat + Bulbul for multiplayer family game nights. Creative social angle, distinct from GharCall's daily parent-care, medicine cleanup (`Dictate v1`), open promises, `.ics` reminders, and keepsakes loop.
+- **Approved movement:** `Dictate` cleared (`prods: 50 → 55`), `qp` rose `36 → 37`, total `201 → 207 pts` (`#118` out of `1,256` active). All 5 Day-2 X posts (`+20 pts`) still pending review → projected **`227 pts`**.
+- **Final submission link:** Still not posted on `/year-end-hackathon` or `/faq`.
+

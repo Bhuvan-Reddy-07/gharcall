@@ -227,12 +227,23 @@ export default function PostcardPage() {
               onChange={(e) => setSpeaker(e.target.value)}
               className="mt-1 w-full rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-sm"
             >
-              <option value="auto">Auto (v4 Flash regional persona)</option>
-              {V3_SPEAKERS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.label}
-                </option>
-              ))}
+              <option value="auto">
+                Auto ({langMeta.label} · {langMeta.v4Speaker})
+              </option>
+              <optgroup label="Bulbul v4 Flash Regional Personas (12 languages)">
+                {CORE_LANGUAGES.map((l) => (
+                  <option key={l.v4Speaker} value={l.v4Speaker}>
+                    {l.label} ({l.nativeLabel}) — {l.v4Speaker}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Bulbul v3 Fallback Voices">
+                {V3_SPEAKERS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </label>
         </div>

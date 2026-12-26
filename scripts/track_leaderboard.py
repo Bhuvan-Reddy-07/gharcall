@@ -77,8 +77,9 @@ def main() -> None:
     if me:
         lines.append(
             f"- **Your entry ({TARGET_NAME}):** rank=`{me.get('rank')}`, stage=`{me.get('stage')}`, "
-            f"total=`{me.get('total')}/{data.get('max', 100)}`, products=`{me.get('products')}`, "
-            f"days=`{me.get('days')}`, posts=`{me.get('posts')}`"
+            f"total=`{me.get('total')} pts` (`prods={me.get('prods')}`, `pts={me.get('pts')}`, "
+            f"`days={me.get('days')}`, `cp={me.get('cp')}`, `xp={me.get('xp')}`, `qp={me.get('qp')}`), "
+            f"products=`{me.get('products')}`, posts=`{me.get('posts')}`"
         )
     else:
         lines.append(f"- **Your entry ({TARGET_NAME}):** not found on board")

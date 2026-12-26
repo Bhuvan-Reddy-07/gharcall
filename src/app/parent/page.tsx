@@ -17,6 +17,10 @@ import { useGharCall } from "@/lib/store";
 import { StatusBadge } from "@/components/StatusBadge";
 import type { CallMood, DataSource } from "@/lib/types";
 
+function makeParentId(prefix: string): string {
+  return `${prefix}-${Date.now()}`;
+}
+
 function ParentModeInner() {
   const params = useSearchParams();
   const initialName = (params.get("name") ?? "Amma").slice(0, 40);
@@ -91,12 +95,44 @@ function ParentModeInner() {
     setSpeakingGreeting(false);
   };
 
+  const handleQuickReply = async (replyText: string) => {
+    setErrorMsg("");
+    setTranscript(replyText);
+    setSummary("");
+    setSavedSource(liveReady ? "live" : "sample");
+
+    const targetMember =
+      members.find((m) => m.name.toLowerCase() === initialName.toLowerCase()) ??
+      members[0];
+    if (targetMember) {
+      addMemory({
+        id: makeParentId("parent-quick"),
+        memberId: targetMember.id,
+        createdAt: new Date().toISOString(),
+        language: lang,
+        sourceMode: "transcribe",
+        originalTranscript: replyText,
+        englishTranslation: replyText,
+        summary: `Quick check-in from ${initialName}`,
+        healthMentions: [],
+        promises: [],
+        dates: [],
+        nextCallTopics: ["Thank them for the quick check-in"],
+        mood: "warm",
+        dataSource: liveReady ? "live" : "sample",
+        modelUsed: "parent-quick-reply + bulbul:v4-flash",
+      });
+    }
+
+    await speakText(copy.savedAck);
+  };
+
   const processAudio = async (blob: Blob) => {
     setBusy(true);
     setErrorMsg("");
     try {
       const fd = new FormData();
-      fd.append("file", blob, `parent-${Date.now()}.webm`);
+      fd.append("file", blob, `${makeParentId("parent")}.webm`);
       fd.append("language_code", lang);
       fd.append("mode", "codemix");
 
@@ -150,7 +186,7 @@ function ParentModeInner() {
 
         if (targetMember && text) {
           addMemory({
-            id: `parent-${Date.now()}`,
+            id: makeParentId("parent"),
             memberId: targetMember.id,
             createdAt: new Date().toISOString(),
             language: lang,
@@ -160,7 +196,7 @@ function ParentModeInner() {
             summary: extJson.summary ?? "Parent voice reply saved.",
             healthMentions: extJson.healthMentions ?? [],
             promises: (extJson.promises ?? []).map((p, idx) => ({
-              id: `pp-${Date.now()}-${idx}`,
+              id: `${makeParentId("pp")}-${idx}`,
               text: p,
               done: false,
             })),
@@ -250,9 +286,9 @@ function ParentModeInner() {
           <StatusBadge source={liveReady ? "live" : "sample"} />
         </div>
 
-        {/* Language Pills */}
+        {/* Language Pills — all 12 core Indic voice languages */}
         <div className="flex flex-wrap gap-1.5" aria-label={copy.switchPrompt}>
-          {CORE_LANGUAGES.slice(0, 8).map((l) => (
+          {CORE_LANGUAGES.map((l) => (
             <button
               key={l.code}
               type="button"
@@ -318,6 +354,25 @@ function ParentModeInner() {
                   ? `${copy.tapStop} · ${seconds}s`
                   : copy.tapSpeak}
             </p>
+          </div>
+
+          <div className="pt-3 border-t border-[#efe5d7] space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8a7c71]">
+              {copy.quickLabel}
+            </p>
+            <div className="flex flex-col gap-2">
+              {copy.quickReplies.map((reply) => (
+                <button
+                  key={reply}
+                  type="button"
+                  disabled={busy || recording}
+                  onClick={() => void handleQuickReply(reply)}
+                  className="w-full rounded-2xl border border-[#e6dac9] bg-[#faf6f0] hover:bg-[#f2ebe0] px-4 py-3 text-base font-medium text-[#1f1916] cursor-pointer transition-colors"
+                >
+                  {reply}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

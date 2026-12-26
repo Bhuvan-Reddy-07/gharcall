@@ -9,6 +9,8 @@ export interface ParentLocaleCopy {
   sendWhatsApp: string;
   switchPrompt: string;
   backLink: string;
+  quickLabel: string;
+  quickReplies: readonly [string, string, string];
 }
 
 const DEFAULT_COPY: ParentLocaleCopy = {
@@ -22,6 +24,12 @@ const DEFAULT_COPY: ParentLocaleCopy = {
   sendWhatsApp: "Send on WhatsApp",
   switchPrompt: "Language",
   backLink: "Open full GharCall",
+  quickLabel: "Or tap a quick reply",
+  quickReplies: [
+    "I took my medicines today",
+    "Please call me tonight",
+    "I am doing well, don't worry",
+  ],
 };
 
 const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
@@ -37,6 +45,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp पर भेजें",
     switchPrompt: "भाषा",
     backLink: "GharCall खोलें",
+    quickLabel: "या एक बटन दबाएँ",
+    quickReplies: [
+      "मैंने आज की दवा ले ली है",
+      "आज रात मुझे फोन करना",
+      "मैं बिल्कुल ठीक हूँ, चिंता मत करना",
+    ],
   },
   "te-IN": {
     greeting: (name) => `నమస్తే ${name}! ఈరోజు మీ రోజు ఎలా గడిచింది? చెప్పండి.`,
@@ -49,6 +63,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp లో పంపండి",
     switchPrompt: "భాష",
     backLink: "GharCall తెరవండి",
+    quickLabel: "లేదా ఒక బటన్ నొక్కండి",
+    quickReplies: [
+      "నేను ఈరోజు మందులు వేసుకున్నాను",
+      "ఈ రాత్రి నాకు కాల్ చేయండి",
+      "నేను బాగున్నాను, కంగారు పడకండి",
+    ],
   },
   "ta-IN": {
     greeting: (name) => `வணக்கம் ${name}! இன்று உங்கள் நாள் எப்படி போனது? சொல்லுங்கள்.`,
@@ -61,6 +81,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp இல் அனுப்பவும்",
     switchPrompt: "மொழி",
     backLink: "GharCall திறக்கவும்",
+    quickLabel: "அல்லது உடனே தட்டவும்",
+    quickReplies: [
+      "இன்று மருந்து சாப்பிட்டேன்",
+      "இன்று இரவு கால் பண்ணுங்கள்",
+      "நான் நன்றாக இருக்கிறேன், கவலைப்படாதே",
+    ],
   },
   "kn-IN": {
     greeting: (name) => `ನಮಸ್ಕಾರ ${name}! ಇವತ್ತು ನಿಮ್ಮ ದಿನ ಹೇಗಿತ್ತು? ಹೇಳಿ.`,
@@ -73,6 +99,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ",
     switchPrompt: "ಭಾಷೆ",
     backLink: "GharCall ತೆರೆಯಿರಿ",
+    quickLabel: "ಅಥವಾ ಒಂದು ಬಟನ್ ಒತ್ತಿ",
+    quickReplies: [
+      "ಇವತ್ತು ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡೆ",
+      "ಇಂದು ರಾತ್ರಿ ಕರೆ ಮಾಡಿ",
+      "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ, ಚಿಂತೆ ಬೇಡ",
+    ],
   },
   "ml-IN": {
     greeting: (name) => `നമസ്കാരം ${name}! ഇന്ന് എങ്ങനെയുണ്ടായിരുന്നു? പറയൂ.`,
@@ -85,6 +117,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp വഴി അയയ്ക്കൂ",
     switchPrompt: "ഭാഷ",
     backLink: "GharCall തുറക്കൂ",
+    quickLabel: "അല്ലെങ്കിൽ ഒറ്റ ടാപ്പിൽ പറയൂ",
+    quickReplies: [
+      "ഇന്ന് മരുന്ന് കഴിച്ചു",
+      "ഇന്ന് രാത്രി വിളിക്കൂ",
+      "എനിക്ക് സുഖമാണ്, വിഷമിക്കേണ്ട",
+    ],
   },
   "bn-IN": {
     greeting: (name) => `নমস্কার ${name}! আজকের দিনটা কেমন কাটল? বলুন।`,
@@ -97,6 +135,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp-এ পাঠান",
     switchPrompt: "ভাষা",
     backLink: "GharCall খুলুন",
+    quickLabel: "বা এক চাপে জানান",
+    quickReplies: [
+      "আজকের ওষুধ খেয়ে নিয়েছি",
+      "আজ রাতে আমায় ফোন করো",
+      "আমি ভালো আছি, চিন্তা করো না",
+    ],
   },
   "mr-IN": {
     greeting: (name) => `नमस्कार ${name}! आज तुमचा दिवस कसा गेला? सांगा.`,
@@ -109,6 +153,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp वर पाठवा",
     switchPrompt: "भाषा",
     backLink: "GharCall उघडा",
+    quickLabel: "किंवा पटकन निवडा",
+    quickReplies: [
+      "मी आजची औषधं घेतली आहेत",
+      "आज रात्री फोन कर",
+      "मी ठीक आहे, काळजी करू नकोस",
+    ],
   },
   "gu-IN": {
     greeting: (name) => `નમસ્તે ${name}! આજે તમારો દિવસ કેવો રહ્યો? કહો.`,
@@ -121,6 +171,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp પર મોકલો",
     switchPrompt: "ભાષા",
     backLink: "GharCall ખોલો",
+    quickLabel: "અથવા એક બટન દબાવો",
+    quickReplies: [
+      "મેં આજની દવા લઈ લીધી છે",
+      "આજે રાત્રે ફોન કરજો",
+      "હું મજામાં છું, ચિંતા ન કરશો",
+    ],
   },
   "pa-IN": {
     greeting: (name) => `ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਅੱਜ ਤੁਹਾਡਾ ਦਿਨ ਕਿਵੇਂ ਰਿਹਾ? ਦੱਸੋ।`,
@@ -133,6 +189,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp 'ਤੇ ਭੇਜੋ",
     switchPrompt: "ਭਾਸ਼ਾ",
     backLink: "GharCall ਖੋਲ੍ਹੋ",
+    quickLabel: "ਜਾਂ ਇਕ ਟੈਪ ਕਰੋ",
+    quickReplies: [
+      "ਮੈਂ ਅੱਜ ਦੀ ਦਵਾਈ ਲੈ ਲਈ ਹੈ",
+      "ਅੱਜ ਰਾਤ ਮੈਨੂੰ ਫ਼ੋਨ ਕਰਨਾ",
+      "ਮੈਂ ਠੀਕ ਹਾਂ, ਚਿੰਤਾ ਨਾ ਕਰੋ",
+    ],
   },
   "od-IN": {
     greeting: (name) => `ନମସ୍କାର ${name}! ଆଜି ଆପଣଙ୍କ ଦିନ କେମିତି କଟିଲା? କୁହନ୍ତୁ।`,
@@ -145,6 +207,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp ରେ ପଠାନ୍ତୁ",
     switchPrompt: "ଭାଷା",
     backLink: "GharCall ଖୋଲନ୍ତୁ",
+    quickLabel: "କିମ୍ବା ଗୋଟିଏ ବଟନ୍ ଦବାନ୍ତୁ",
+    quickReplies: [
+      "ମୁଁ ଆଜିର ଔଷଧ ଖାଇସାରିଛି",
+      "ଆଜି ରାତିରେ ଫୋନ୍ କରିବେ",
+      "ମୁଁ ଭଲ ଅଛି, ଚିନ୍ତା କରନ୍ତୁ ନାହିଁ",
+    ],
   },
   "as-IN": {
     greeting: (name) => `নমস্কাৰ ${name}! আজি আপোনাৰ দিনটো কেনে গ'ল? কওক।`,
@@ -157,6 +225,12 @@ const COPY_BY_LANG: Record<string, ParentLocaleCopy> = {
     sendWhatsApp: "WhatsApp ত পঠাওক",
     switchPrompt: "ভাষা",
     backLink: "GharCall খোলক",
+    quickLabel: "বা এটা বুটাম টিপক",
+    quickReplies: [
+      "মই আজিৰ দৰব খালোঁ",
+      "আজি ৰাতি ফোন কৰিব",
+      "মই ভালে আছোঁ, চিন্তা নকৰিব",
+    ],
   },
 };
 
