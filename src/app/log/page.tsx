@@ -9,6 +9,7 @@ import {
   Sparkles,
   Square,
   Upload,
+  Wand2,
 } from "lucide-react";
 import { useGharCall } from "@/lib/store";
 import { INDIAN_LANGUAGES, getLanguage } from "@/lib/languages";
@@ -62,6 +63,14 @@ export default function VoiceLogPage() {
   const [transcript, setTranscript] = useState("");
   const [sttSource, setSttSource] = useState<DataSource | null>(null);
   const [sttModel, setSttModel] = useState("");
+  const [customVocab, setCustomVocab] = useState("Telmisartan, Crocin, Amlodipine");
+  const [dictateStyle, setDictateStyle] = useState<"clean" | "bullets" | "english_bullets">("clean");
+  const [dictateMeta, setDictateMeta] = useState<{
+    rawTranscript: string;
+    cleanedText: string;
+    corrections: Array<{ heard: string; source: string; wrote: string }>;
+    durationSec: number | null;
+  } | null>(null);
 
   const [recording, setRecording] = useState(false);
   const [recordSec, setRecordSec] = useState(0);
@@ -69,6 +78,7 @@ export default function VoiceLogPage() {
   const [audioName, setAudioName] = useState("voice-note.webm");
 
   const [busyStt, setBusyStt] = useState(false);
+  const [busyDictate, setBusyDictate] = useState(false);
   const [busyExtract, setBusyExtract] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [extracted, setExtracted] = useState<ExtractedDraft | null>(null);
@@ -169,6 +179,7 @@ export default function VoiceLogPage() {
       }
 
       setTranscript(json.transcript ?? "");
+      setDictateMeta(null);
       setSttSource(json.dataSource ?? "sample");
       setSttModel(json.modelUsed ?? "saaras:v4");
       if (json.dataSource === "live") recordApiCall("saaras");
@@ -176,6 +187,62 @@ export default function VoiceLogPage() {
       setErrorMsg(err instanceof Error ? err.message : "Could not transcribe audio.");
     } finally {
       setBusyStt(false);
+    }
+  };
+
+  const handleDictate = async () => {
+    if (!audioBlob) {
+      setErrorMsg("Record or upload a short audio clip first (up to 30 seconds).");
+      return;
+    }
+
+    setBusyDictate(true);
+    setErrorMsg("");
+    setSavedNotice(false);
+    try {
+      const fd = new FormData();
+      fd.append("file", audioBlob, audioName);
+      fd.append("language_code", languageCode);
+      fd.append("mode", mode);
+      fd.append("member_name", selectedMember?.name ?? "");
+      fd.append("custom_vocab", customVocab);
+      fd.append("style_preset", dictateStyle);
+
+      const res = await fetch("/api/dictate", {
+        method: "POST",
+        headers: apiHeaders,
+        body: fd,
+      });
+
+      const json = (await res.json()) as {
+        transcript?: string;
+        text?: string;
+        modelUsed?: string;
+        corrections?: Array<{ heard: string; source: string; wrote: string }>;
+        durationSec?: number | null;
+        dataSource?: DataSource;
+        error?: string;
+      };
+
+      if (!res.ok) {
+        throw new Error(json.error ?? "Dictation failed.");
+      }
+
+      const cleaned = json.text ?? json.transcript ?? "";
+      setTranscript(cleaned);
+      setDictateMeta({
+        rawTranscript: json.transcript ?? cleaned,
+        cleanedText: cleaned,
+        corrections: Array.isArray(json.corrections) ? json.corrections : [],
+        durationSec: typeof json.durationSec === "number" ? json.durationSec : null,
+      });
+      setSttSource(json.dataSource ?? "sample");
+      setSttModel(json.modelUsed ?? "dictate-v1");
+      if (json.dataSource === "live") recordApiCall("dictate");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not run Dictate v1.");
+    } finally {
+      setBusyDictate(false);
     }
   };
 
@@ -271,13 +338,13 @@ export default function VoiceLogPage() {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-[#c8552e]">
-          Saaras v4 + Sarvam 105B / Token Factory
+          Saaras v4 + Dictate v1 + Sarvam 105B / Token Factory
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#1f1916] mt-1">
           Voice Memory Log
         </h1>
         <p className="text-sm text-[#5f534b] mt-1.5 max-w-2xl">
-          Drop a WhatsApp voice note or record a 30-second recap right after calling home. Saaras v4 understands 22 Indian languages & code-mixing; Sarvam 105B saves health notes, promises, and next-call topics.
+          Drop a WhatsApp voice note or record a 30-second recap right after calling home. Use Saaras v4 for raw STT or Dictate v1 to strip fillers, format doses as digits, and fix medicine & family spellings automatically.
         </p>
       </div>
 
@@ -403,15 +470,93 @@ export default function VoiceLogPage() {
 
             <button
               type="button"
-              disabled={!audioBlob || busyStt}
+              disabled={!audioBlob || busyStt || busyDictate}
               onClick={() => void handleTranscribe()}
-              className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               {busyStt ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Transcribe (Saaras v4)
             </button>
+
+            <button
+              type="button"
+              disabled={!audioBlob || busyDictate || busyStt}
+              onClick={() => void handleDictate()}
+              className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+              title="Clean fillers, format numbers, and protect Indian medicine & family spellings via Sarvam Dictate v1"
+            >
+              {busyDictate ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Wand2 className="h-3.5 w-3.5" />
+              )}
+              Clean Dictate (v1)
+            </button>
           </div>
         </div>
+
+        {/* Dictate v1 Medical & Family Vocabulary Controls */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-[#ede2d3] bg-[#faf6f0] p-3.5">
+          <label className="sm:col-span-2 block text-[11px] font-medium text-[#5f534b]">
+            Dictate v1 Custom Vocabulary (medicines, doctors, family nicknames)
+            <input
+              value={customVocab}
+              onChange={(e) => setCustomVocab(e.target.value)}
+              placeholder="Telmisartan, Crocin, Dr. Rao, Amma"
+              className="mt-1 w-full rounded-xl border border-[#e6dac9] bg-white px-3 py-1.5 text-xs text-[#1f1916] focus:outline-none focus:border-[#c8552e]"
+            />
+          </label>
+          <label className="block text-[11px] font-medium text-[#5f534b]">
+            Dictate Output Style
+            <select
+              value={dictateStyle}
+              onChange={(e) =>
+                setDictateStyle(
+                  e.target.value as "clean" | "bullets" | "english_bullets"
+                )
+              }
+              className="mt-1 w-full rounded-xl border border-[#e6dac9] bg-white px-3 py-1.5 text-xs text-[#1f1916]"
+            >
+              <option value="clean">Clean prose (no fillers)</option>
+              <option value="bullets">Action bullets (same language)</option>
+              <option value="english_bullets">English bullet checklist</option>
+            </select>
+          </label>
+        </div>
+
+        {dictateMeta ? (
+          <div className="rounded-2xl border border-[#2f6f5e]/25 bg-[#e6f0ec]/55 p-3.5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span className="font-semibold text-[#225547] inline-flex items-center gap-1.5">
+                <Wand2 className="h-3.5 w-3.5" />
+                Sarvam Dictate v1 cleaned your clip
+                {dictateMeta.durationSec ? ` (${dictateMeta.durationSec.toFixed(1)}s)` : ""}
+              </span>
+              {dictateMeta.corrections.length ? (
+                <div className="flex flex-wrap gap-1">
+                  {dictateMeta.corrections.map((c, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded-full bg-white border border-[#c2dcd3] px-2 py-0.5 text-[10px] font-medium text-[#225547]"
+                    >
+                      {c.heard} → <strong>{c.wrote}</strong>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[#5f534b]">
+                  Fillers removed & dosages formatted
+                </span>
+              )}
+            </div>
+            {dictateMeta.rawTranscript !== dictateMeta.cleanedText ? (
+              <p className="text-[11px] text-[#5f534b]">
+                <span className="font-semibold text-[#1f1916]">Raw heard:</span>{" "}
+                {dictateMeta.rawTranscript}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* Sample quick-fill chips */}
         <div className="space-y-2">

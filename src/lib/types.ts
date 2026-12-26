@@ -1,5 +1,6 @@
 export type ApiModelKey =
   | "saaras"
+  | "dictate"
   | "sarvam105b"
   | "tokenFactory"
   | "prism"

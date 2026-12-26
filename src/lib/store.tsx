@@ -85,6 +85,7 @@ const EMPTY_API_LOG: ApiCallLog = {
   total: 0,
   byModel: {
     saaras: 0,
+    dictate: 0,
     sarvam105b: 0,
     tokenFactory: 0,
     prism: 0,

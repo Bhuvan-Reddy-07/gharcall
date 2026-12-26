@@ -6,8 +6,11 @@ import {
   ArrowRight,
   CalendarDays,
   CalendarPlus,
+  Check,
   CheckCircle2,
   Circle,
+  Copy,
+  ExternalLink,
   HeartHandshake,
   MessageCircle,
   Mic,
@@ -17,6 +20,7 @@ import {
   ScanText,
   Send,
   Sparkles,
+  X,
 } from "lucide-react";
 import { useGharCall } from "@/lib/store";
 import { daysSince, formatRelativeDays, getLanguage } from "@/lib/languages";
@@ -24,6 +28,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { MemberModal } from "@/components/MemberModal";
 import { downloadCallReminderIcs } from "@/lib/ics";
 import { buildReasonBars } from "@/lib/prism-ui";
+import type { FamilyMember } from "@/lib/types";
 
 const URGENCY_STYLES: Record<string, string> = {
   Urgent: "bg-[#fceae4] text-[#9b3412] border-[#f0c5b6]",
@@ -52,6 +57,26 @@ export default function HomePage() {
   const [refreshing, setRefreshing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [expandedPrismId, setExpandedPrismId] = useState<string | null>(null);
+  const [inviteMember, setInviteMember] = useState<FamilyMember | null>(null);
+  const [copiedInvite, setCopiedInvite] = useState(false);
+
+  const getParentUrl = (member: FamilyMember) => {
+    const origin =
+      typeof window !== "undefined" && window.location.origin
+        ? window.location.origin
+        : "https://gharcall.vercel.app";
+    return `${origin}/parent?name=${encodeURIComponent(member.name)}&lang=${encodeURIComponent(member.language)}`;
+  };
+
+  const handleCopyParentUrl = async (member: FamilyMember) => {
+    try {
+      await navigator.clipboard.writeText(getParentUrl(member));
+      setCopiedInvite(true);
+      setTimeout(() => setCopiedInvite(false), 2200);
+    } catch {
+      setCopiedInvite(false);
+    }
+  };
 
   const ranked = useMemo(() => {
     return members
@@ -171,9 +196,9 @@ export default function HomePage() {
             Sarvam Products
           </p>
           <p className="font-display text-3xl font-semibold text-[#2f6f5e] mt-1 tabular-nums">
-            7
+            8
           </p>
-          <p className="text-xs text-[#6f6157] mt-0.5">Voice, Vision, Prism & TF</p>
+          <p className="text-xs text-[#6f6157] mt-0.5">Voice, Dictate, Vision & TF</p>
         </div>
       </section>
 
@@ -388,14 +413,18 @@ export default function HomePage() {
                       <CalendarPlus className="h-3.5 w-3.5 text-[#5b5f97]" />
                       Remind (.ics)
                     </button>
-                    <Link
-                      href={`/parent?name=${encodeURIComponent(member.name)}&lang=${encodeURIComponent(member.language)}`}
-                      className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium"
-                      title="Open zero-login giant-button voice reply page for elders"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCopiedInvite(false);
+                        setInviteMember(member);
+                      }}
+                      className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium cursor-pointer"
+                      title="Share zero-login giant-button voice reply link on WhatsApp"
                     >
                       <Mic className="h-3.5 w-3.5 text-[#c8552e]" />
                       Parent link
-                    </Link>
+                    </button>
                     <Link
                       href={`/postcard?member=${member.id}`}
                       className="ml-auto text-xs font-medium text-[#c8552e] hover:underline inline-flex items-center gap-1"
@@ -557,6 +586,81 @@ export default function HomePage() {
         onClose={() => setModalOpen(false)}
         onSave={addMember}
       />
+
+      {inviteMember ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[2px] p-4">
+          <div className="w-full max-w-md paper-card rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[11px] uppercase tracking-wider font-semibold text-[#c8552e]">
+                  Zero-Login Elder Mode
+                </p>
+                <h2 className="font-display text-2xl font-semibold text-[#1f1916] mt-0.5">
+                  Send Parent Link to {inviteMember.name}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInviteMember(null)}
+                className="h-8 w-8 rounded-full flex items-center justify-center hover:bg-[#f2ebe0] cursor-pointer"
+                aria-label="Close invite modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-[#5f534b] leading-relaxed">
+              Opens a giant 1-button <strong>Tap &amp; Speak</strong> screen in{" "}
+              <strong>{getLanguage(inviteMember.language).label}</strong> (
+              {getLanguage(inviteMember.language).nativeLabel}) — no app install or login.{" "}
+              {inviteMember.name} hears a warm greeting, speaks for up to 30s, and taps once to send the transcript &amp; summary right back to you on WhatsApp (zero cloud DB).
+            </p>
+
+            <div className="rounded-xl border border-[#e6dac9] bg-[#faf6f0] px-3 py-2 text-[11px] text-[#5f534b] break-all font-mono">
+              {getParentUrl(inviteMember)}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => void handleCopyParentUrl(inviteMember)}
+                className="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold cursor-pointer"
+              >
+                {copiedInvite ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#2f6f5e]" />
+                    Copied link!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy Parent Link
+                  </>
+                )}
+              </button>
+              <a
+                href={`https://wa.me/${inviteMember.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  `Hi ${inviteMember.name}! Tap this link anytime to send me a quick voice note in ${getLanguage(inviteMember.language).label} (no login needed): ${getParentUrl(inviteMember)}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Send on WhatsApp
+              </a>
+            </div>
+
+            <Link
+              href={`/parent?name=${encodeURIComponent(inviteMember.name)}&lang=${encodeURIComponent(inviteMember.language)}`}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#5f534b] hover:text-[#c8552e]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Preview what {inviteMember.name} sees
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

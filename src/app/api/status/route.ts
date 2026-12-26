@@ -12,8 +12,9 @@ export async function GET(req: Request) {
     hasSessionKey,
     models: {
       saaras: "saaras:v4",
+      dictate: "dictate-v1 (POST /v2/dictate)",
       sarvam105b: "sarvam-105b-conversations",
-      tokenFactory: "gemma4 / qwen38-27b / glm5.3-flash",
+      tokenFactory: "gemma4 / qwen38-27b / glm5.3-flash / embeddinggemma-2",
       prism: "sarvam-prism",
       mayura: "mayura:v1 / sarvam-translate:v1",
       bulbul: "bulbul:v4-flash (v3 fallback)",

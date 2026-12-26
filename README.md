@@ -3,7 +3,7 @@
 > **Sarvam AI Year-End Hackathon 2026 · Track: Resolution 06 — Call Family More**  
 > **Live Demo:** https://gharcall.vercel.app/ · **Demo Video (narrated by Bulbul v4 Flash!):** https://gharcall.vercel.app/gharcall-demo.mp4 · **12+ Indian Languages** · Strictly **₹0 to run**.
 
-![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-7%20Products-C8552E?style=flat-square)
+![GharCall Stack](https://img.shields.io/badge/Sarvam%20AI-8%20Products-C8552E?style=flat-square)
 ![Languages](https://img.shields.io/badge/Indian%20Languages-12%2B%20Voice%20%2F%2017%20Text-D98A1F?style=flat-square)
 ![Cost](https://img.shields.io/badge/Hosting%20%26%20DB-%E2%82%B90%20Free%20Tier-2F6F5E?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16%20App%20Router-1F1916?style=flat-square)
@@ -19,6 +19,7 @@ Most "call family more" reminders fail because they are dumb alarms. When studen
 | Sarvam Product | Model / Endpoint | Role in GharCall |
 | :--- | :--- | :--- |
 | **Saaras v4** | `POST /speech-to-text` (`saaras:v4`) | Transcribes 22 Indian languages & code-mixed voice notes (`codemix`, `transcribe`, `translate`, `translit`, `verbatim`) — verified `458 ms` round-trip Telugu. |
+| **Dictate v1** | `POST /v2/dictate` (`dictate-v1-2026-11-11`) | Strips fillers (`"uh"`, `"um"`), formats dosages as digits (`"forty"` → `40`), protects Indian medicine & family spellings via custom `vocabulary` + `style.rules` (`382–725 ms`), and displays `heard → wrote` corrections. |
 | **Sarvam 105B** | `POST /v2/chat/completions` (`sarvam-105b-conversations`) | Extracts structured Memory Cards: summary, health mentions, open promises, dates, mood, and warm next-call talking points (`282 ms`, 0 reasoning tokens). |
 | **Token Factory** | `POST /v2/chat/completions` & `/v2/embeddings` (`gemma4`, `qwen38-27b`, `glm5.3-flash`, `embeddinggemma-2`) | Open-weight model extraction selector (`475–636 ms`) **plus** cross-lingual semantic search across Telugu/Hindi/Tamil/Kannada/English memories (`322 ms`, 768-dim). |
 | **Sarvam Prism** | `POST /v2/systemone` (`sarvam-prism`) | Computes calibrated `call_today` probabilities, urgency scores, and top reach-out reasons per family member (`176 ms`, 0 output tokens). |
@@ -42,6 +43,12 @@ Most "call family more" reminders fail because they are dumb alarms. When studen
 
 ---
 
+## Human-First vs AI-Bot Callers
+
+Why didn't we add a paid automated calling bot to replace your voice? Because **Resolution 06 is *Call Family More*, not *outsource calling Amma to a robot*.** GharCall keeps *you* calling home — giving elders a zero-login **`/parent` Tap & Speak** link on WhatsApp while turning every real call into searchable memories, clean `Dictate v1` medicine notes, open promises, `.ics` reminders, and warm `bulbul:v4-flash` voice postcards.
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -49,7 +56,8 @@ flowchart LR
     U[Browser / Mobile Mic & Camera] --> UI[Next.js App Router UI]
     UI --> API[Secure Server API Routes]
     API --> STT[Saaras v4 STT]
-    API --> LLM[Sarvam 105B JSON Extract]
+    API --> DIC[Dictate v1 Medical Cleanup]
+    API --> LLM[Sarvam 105B + Token Factory]
     API --> PR[Sarvam Prism Decisions]
     API --> TR[Mayura v1 + Translate]
     API --> TTS[Bulbul v4 Flash TTS]
@@ -59,7 +67,7 @@ flowchart LR
 
 - **Zero API key leakage:** All Sarvam requests go through server-side Next.js routes (`/api/*`). Optional session BYOK keys are held purely in React RAM (never saved to `localStorage`, cookies, or logs).
 - **12+ Indian languages with verified `bulbul:v4-flash` regional voices:** Hindi (`hi-IN`), Telugu (`te-IN`), Tamil (`ta-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Bengali (`bn-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Punjabi (`pa-IN`), Odia (`od-IN`), Assamese (`as-IN`), and Indian English (`en-IN`) — plus formal translation support for Sanskrit, Nepali, Maithili, Konkani, and Urdu (**17 languages total**).
-- **Extra craft features:** Zero-login elder-friendly **`/parent` Tap-and-Speak Mode** across **12 Indian languages** (giant 144px mic button, spoken greeting & confirmation, 1-tap WhatsApp reply), expandable **Sarvam Prism** calibrated reason-probability bars, one-click RFC 5545 **`.ics` Call-Home reminders** with embedded talking points, and printable XSS-safe **bilingual Family Story Keepsake Cards**.
+- **Extra craft features:** Zero-login elder-friendly **`/parent` Tap-and-Speak Mode** across **12 Indian languages** (giant 144px mic button, spoken greeting & confirmation, 1-tap WhatsApp invite & copy-link modal right on each Call Circle card), cross-lingual **`embeddinggemma-2` AI Search** in the Family Vault, expandable **Sarvam Prism** calibrated reason-probability bars, one-click RFC 5545 **`.ics` Call-Home reminders** with embedded talking points, installable mobile **PWA**, and printable XSS-safe **bilingual Family Story Keepsake Cards**.
 - **Transparent Demo Mode:** Without an API key, GharCall honestly displays **`Sample Preview`** badges so judges can explore every workflow immediately with realistic Indian family data. Add a free `SARVAM_API_KEY` from [indus.sarvam.ai](https://indus.sarvam.ai/) to switch every flow to **`Live Sarvam API`**.
 - **Strict Credit Protection:** Audio capped at 30s / 8 MB, TTS capped at 600 chars, live per-model session call counter built into the API Status Drawer.
 
@@ -97,6 +105,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Build Verification
 
 ```bash
+node --test tests/*.test.mjs
 npm run lint
 npm run build
 ```

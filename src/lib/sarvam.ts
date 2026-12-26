@@ -1,5 +1,6 @@
 import type { CallMood, PrismPriority } from "./types";
 import { getLanguage } from "./languages";
+import type { DictateVocabularyEntry } from "./dictate";
 
 const SARVAM_BASE = "https://api.sarvam.ai";
 
@@ -90,6 +91,100 @@ export async function saarasTranscribe(params: {
   }
 
   throw new Error(`Sarvam STT failed — ${sanitizeErrorMessage(lastError, apiKey)}`);
+}
+
+export interface DictateCorrection {
+  heard: string;
+  source: string;
+  wrote: string;
+}
+
+export interface DictateResult {
+  transcript: string;
+  text: string;
+  languageCode: string;
+  modelUsed: string;
+  corrections: DictateCorrection[];
+  degraded: string | null;
+  durationSec: number | null;
+}
+
+export async function sarvamDictate(params: {
+  apiKey: string;
+  file: Blob;
+  fileName: string;
+  languageCode?: string;
+  mode?: "transcribe" | "translate" | "verbatim" | "translit" | "codemix";
+  vocabulary?: DictateVocabularyEntry[];
+  styleRules?: string;
+}): Promise<DictateResult> {
+  const {
+    apiKey,
+    file,
+    fileName,
+    languageCode,
+    mode = "codemix",
+    vocabulary,
+    styleRules,
+  } = params;
+
+  const fd = new FormData();
+  fd.append("file", file, fileName || "voice-note.webm");
+  fd.append("mode", mode);
+  if (languageCode && languageCode !== "auto") {
+    fd.append("language_code", languageCode);
+  }
+  if (vocabulary && vocabulary.length > 0) {
+    fd.append("vocabulary", JSON.stringify(vocabulary));
+  }
+  if (styleRules && styleRules.trim()) {
+    fd.append("style", JSON.stringify({ rules: styleRules.trim().slice(0, 600) }));
+  }
+
+  // Exact path without trailing slash per docs to avoid 307 redirect
+  const res = await fetchWithTimeout(`${SARVAM_BASE}/v2/dictate`, {
+    method: "POST",
+    headers: { "api-subscription-key": apiKey },
+    body: fd,
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(
+      `Sarvam Dictate failed — HTTP ${res.status}: ${sanitizeErrorMessage(errText, apiKey)}`
+    );
+  }
+
+  const json = (await res.json()) as {
+    transcript?: string;
+    text?: string;
+    language_code?: string | null;
+    model?: string;
+    corrections?: Array<{ heard?: string; source?: string; wrote?: string }>;
+    degraded?: string | null;
+    usage?: { audio_duration_s?: number };
+  };
+
+  return {
+    transcript: (json.transcript ?? "").trim(),
+    text: (json.text ?? json.transcript ?? "").trim(),
+    languageCode: json.language_code ?? languageCode ?? "unknown",
+    modelUsed: json.model ?? "dictate-v1",
+    corrections: Array.isArray(json.corrections)
+      ? json.corrections
+          .filter((c) => c && (c.heard || c.wrote))
+          .map((c) => ({
+            heard: String(c.heard ?? ""),
+            source: String(c.source ?? "vocabulary"),
+            wrote: String(c.wrote ?? ""),
+          }))
+      : [],
+    degraded: json.degraded ?? null,
+    durationSec:
+      typeof json.usage?.audio_duration_s === "number"
+        ? json.usage.audio_duration_s
+        : null,
+  };
 }
 
 export interface ExtractedMemoryPayload {
