@@ -13,6 +13,7 @@ import {
   ScanText,
   Send,
   ShieldCheck,
+  Upload,
   X,
 } from "lucide-react";
 import { useGharCall } from "@/lib/store";
@@ -47,6 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     refreshApiStatus,
     apiCalls,
     exportJson,
+    importJson,
     resetDemoData,
     streakDays,
   } = useGharCall();
@@ -54,6 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [draftKey, setDraftKey] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
+  const [backupNotice, setBackupNotice] = useState("");
 
   const handleSaveKey = async () => {
     setSessionApiKey(draftKey);
@@ -322,7 +325,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <p className="text-[11px] text-[#6f6157] leading-relaxed">
                 Family contacts, call memories, and promises live locally in your browser — no external database, zero tracking, zero fees.
               </p>
-              <div className="flex gap-2 pt-1">
+              <div className="flex flex-wrap gap-2 pt-1">
                 <button
                   type="button"
                   onClick={handleExport}
@@ -331,11 +334,35 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Download className="h-3.5 w-3.5" />
                   Export JSON
                 </button>
+                <label className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer">
+                  <Upload className="h-3.5 w-3.5" />
+                  Import JSON
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = "";
+                      if (!file) return;
+                      file.text().then((txt) => {
+                        const res = importJson(txt);
+                        setBackupNotice(
+                          res.ok
+                            ? "Backup restored cleanly to this device."
+                            : res.error ?? "Could not import backup."
+                        );
+                        setTimeout(() => setBackupNotice(""), 4000);
+                      });
+                    }}
+                  />
+                </label>
                 <button
                   type="button"
                   onClick={() => {
                     resetDemoData();
-                    setSavedNotice("Sample data restored.");
+                    setBackupNotice("Sample data restored.");
+                    setTimeout(() => setBackupNotice(""), 4000);
                   }}
                   className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer"
                 >
@@ -343,6 +370,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                   Reset Demo
                 </button>
               </div>
+              {backupNotice ? (
+                <p className="text-[11px] font-medium text-[#2f6f5e] pt-1">
+                  {backupNotice}
+                </p>
+              ) : null}
             </div>
           </div>
         </div>

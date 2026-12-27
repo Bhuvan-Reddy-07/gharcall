@@ -18,6 +18,7 @@ import {
   SAMPLE_STORIES,
 } from "./demo-data";
 import { sampleComputePriority } from "./fallback-logic";
+import { parseGharCallBackup } from "./backup";
 import type {
   ApiCallLog,
   ApiModelKey,
@@ -67,6 +68,7 @@ interface GharCallContextValue extends PersistedState {
   setPriorities: (priorities: PrismPriority[]) => void;
   refreshPriorities: () => Promise<{ ok: boolean; source: "live" | "sample"; error?: string }>;
   exportJson: () => string;
+  importJson: (raw: string) => { ok: boolean; error?: string };
   resetDemoData: () => void;
 }
 
@@ -410,6 +412,22 @@ export function GharCallProvider({ children }: { children: ReactNode }) {
     );
   }, [state]);
 
+  const importJson = useCallback((raw: string) => {
+    const parsed = parseGharCallBackup(raw);
+    if (!parsed.ok) return { ok: false, error: parsed.error };
+    setState({
+      members: parsed.data.members as unknown as FamilyMember[],
+      memories: parsed.data.memories as unknown as MemoryCard[],
+      stories: parsed.data.stories as unknown as FamilyStory[],
+      postcards: parsed.data.postcards as unknown as SavedPostcard[],
+      scans: parsed.data.scans as unknown as ScannedNote[],
+      priorities: parsed.data.priorities as unknown as PrismPriority[],
+      streakDays: parsed.data.streakDays,
+      callsLoggedThisWeek: parsed.data.callsLoggedThisWeek,
+    });
+    return { ok: true };
+  }, []);
+
   const resetDemoData = useCallback(() => {
     setState(DEFAULT_PERSISTED);
     try {
@@ -445,6 +463,7 @@ export function GharCallProvider({ children }: { children: ReactNode }) {
     setPriorities,
     refreshPriorities,
     exportJson,
+    importJson,
     resetDemoData,
   };
 
