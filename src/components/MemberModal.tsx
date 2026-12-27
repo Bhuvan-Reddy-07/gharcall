@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import { INDIAN_LANGUAGES } from "@/lib/languages";
 import type { FamilyMember } from "@/lib/types";
 
@@ -11,36 +11,58 @@ export function MemberModal({
   open,
   onClose,
   onSave,
+  editingMember,
+  onUpdate,
+  onDelete,
 }: {
   open: boolean;
   onClose: () => void;
   onSave: (member: Omit<FamilyMember, "id" | "initials">) => void;
+  editingMember?: FamilyMember | null;
+  onUpdate?: (member: FamilyMember) => void;
+  onDelete?: (memberId: string) => void;
 }) {
-  const [name, setName] = useState("");
-  const [relation, setRelation] = useState("Mother");
-  const [city, setCity] = useState("");
-  const [language, setLanguage] = useState("te-IN");
-  const [phone, setPhone] = useState("");
-  const [cadence, setCadence] = useState(3);
-  const [accentHex, setAccentHex] = useState(ACCENT_COLORS[0]);
-  const [notes, setNotes] = useState("");
+  const [name, setName] = useState(editingMember?.name ?? "");
+  const [relation, setRelation] = useState(editingMember?.relation ?? "Mother");
+  const [city, setCity] = useState(editingMember?.city ?? "");
+  const [language, setLanguage] = useState(editingMember?.language ?? "te-IN");
+  const [phone, setPhone] = useState(editingMember?.phone ?? "");
+  const [cadence, setCadence] = useState(editingMember?.targetCadenceDays ?? 3);
+  const [accentHex, setAccentHex] = useState(editingMember?.accentHex ?? ACCENT_COLORS[0]);
+  const [notes, setNotes] = useState(editingMember?.notes ?? "");
 
   if (!open) return null;
+
+  const isEdit = Boolean(editingMember && onUpdate);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    onSave({
-      name: name.trim(),
-      relation: relation.trim() || "Family",
-      city: city.trim() || "Home",
-      language,
-      phone: phone.trim(),
-      accentHex,
-      targetCadenceDays: Math.max(1, Math.min(30, cadence)),
-      lastCalledAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-      notes: notes.trim(),
-    });
+    if (isEdit && editingMember && onUpdate) {
+      onUpdate({
+        ...editingMember,
+        name: name.trim(),
+        relation: relation.trim() || "Family",
+        city: city.trim() || "Home",
+        language,
+        phone: phone.trim(),
+        accentHex,
+        targetCadenceDays: Math.max(1, Math.min(30, cadence)),
+        notes: notes.trim(),
+      });
+    } else {
+      onSave({
+        name: name.trim(),
+        relation: relation.trim() || "Family",
+        city: city.trim() || "Home",
+        language,
+        phone: phone.trim(),
+        accentHex,
+        targetCadenceDays: Math.max(1, Math.min(30, cadence)),
+        lastCalledAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+        notes: notes.trim(),
+      });
+    }
     setName("");
     setCity("");
     setPhone("");
@@ -53,7 +75,7 @@ export function MemberModal({
       <div className="paper-card w-full max-w-md rounded-3xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-2xl font-semibold text-[#1f1916]">
-            Add someone close
+            {isEdit ? `Edit ${editingMember?.name}` : "Add someone close"}
           </h2>
           <button
             type="button"
@@ -165,20 +187,37 @@ export function MemberModal({
             />
           </label>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn-secondary rounded-full px-4 py-2 text-sm font-medium cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="btn-primary rounded-full px-5 py-2 text-sm font-semibold cursor-pointer"
-            >
-              Add to Circle
-            </button>
+          <div className="flex items-center justify-between gap-2 pt-2">
+            {isEdit && editingMember && onDelete ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(editingMember.id);
+                  onClose();
+                }}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-medium text-[#9b3412] hover:bg-[#fceae4] cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Remove
+              </button>
+            ) : (
+              <span />
+            )}
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-secondary rounded-full px-4 py-2 text-sm font-medium cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="btn-primary rounded-full px-5 py-2 text-sm font-semibold cursor-pointer"
+              >
+                {isEdit ? "Save Changes" : "Add to Circle"}
+              </button>
+            </div>
           </div>
         </form>
       </div>

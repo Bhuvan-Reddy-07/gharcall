@@ -14,6 +14,7 @@ import {
   HeartHandshake,
   MessageCircle,
   Mic,
+  Pencil,
   PhoneCall,
   Plus,
   RefreshCw,
@@ -48,12 +49,15 @@ export default function HomePage() {
     nowMs,
     liveReady,
     addMember,
+    updateMember,
+    deleteMember,
     markCalledNow,
     togglePromise,
     refreshPriorities,
   } = useGharCall();
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<FamilyMember | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [expandedPrismId, setExpandedPrismId] = useState<string | null>(null);
@@ -228,7 +232,10 @@ export default function HomePage() {
               </button>
               <button
                 type="button"
-                onClick={() => setModalOpen(true)}
+                onClick={() => {
+                  setEditingMember(null);
+                  setModalOpen(true);
+                }}
                 className="btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -291,13 +298,27 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                        URGENCY_STYLES[urgencyLabel] ?? URGENCY_STYLES["This Week"]
-                      }`}
-                    >
-                      {urgencyLabel}
-                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                          URGENCY_STYLES[urgencyLabel] ?? URGENCY_STYLES["This Week"]
+                        }`}
+                      >
+                        {urgencyLabel}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingMember(member);
+                          setModalOpen(true);
+                        }}
+                        aria-label={`Edit ${member.name}`}
+                        title={`Edit ${member.name}`}
+                        className="h-7 w-7 rounded-full flex items-center justify-center text-[#8a7c71] hover:text-[#1f1916] hover:bg-[#f2ebe0] cursor-pointer"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Calibrated Prism Probability Bar */}
@@ -582,9 +603,16 @@ export default function HomePage() {
       </section>
 
       <MemberModal
+        key={editingMember?.id ?? "new-member"}
         open={modalOpen}
-        onClose={() => setModalOpen(false)}
+        onClose={() => {
+          setModalOpen(false);
+          setEditingMember(null);
+        }}
         onSave={addMember}
+        editingMember={editingMember}
+        onUpdate={updateMember}
+        onDelete={deleteMember}
       />
 
       {inviteMember ? (

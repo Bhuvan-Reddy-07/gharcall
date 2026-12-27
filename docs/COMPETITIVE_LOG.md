@@ -244,3 +244,26 @@
 - **Raag (YouTube — Resolution 06):** Household care app with Tamil voice assistant for elderly parents (health records, calendars, check-ins). Narrower language scope than GharCall's 12+ voice / 17 text stack.
 - **Board movement:** Active scorers `1,403` (`shipped=0`). Top builders hit `273 pts` (`posts=15`, `days=3`, `prods=11`, `qp=43`). Reviews just reopened at `08:00 IST`.
 
+## Snapshot — 2026-12-27 14:18 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1429` (+26 since last scan)
+- **Stages:** `none=5128`, `started=336`, `building=963`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`218`, stage=`building`, total=`212 pts` (`prods=55`, `pts=20`, `days=3`, `cp=10`, `xp=45`, `qp=37`), products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Dictate', 'Mayura / Sarvam Translate', 'Document AI']`, posts=`5`
+- **Product adoption:** Sarvam 105B: 1188, Bulbul: 1129, Saaras: 1117, Mayura / Sarvam Translate: 741, Sarvam Prism: 635, Document AI: 556, Token Factory: 341, Dictate: 302, Content Studio: 190, Voice Agents: 156, Cowork: 82
+- **Top active builders:**
+  - `#1` **shambhavi .** — `274 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#2` **Aditya Vikram Singh** — `274 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#3` **Bollavaram Sandeep Kumar** — `274 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#4` **VEERABABU JAKKULA** — `274 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#5` **Paramvir Singh** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#6` **Jaswanth S S** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#7` **Manikanta Boda** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#8` **Aayan Noori** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#9` **Mokshit Sharma** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#10` **SHAIK KHADEER BASHA** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+
+### New Competitive Note (2026-12-27 14:18 IST)
+- **Kissa (YouTube — Resolution 06):** Converts family conversations into illustrated multilingual comic books with voice snippets and downloadable PDFs.
+- **Wapas (YouTube — Resolution 06):** Assistive communication preserving reply intent in fast-paced family conversations for elderly/non-verbal participants.
+- **Board movement:** Day 3 streak cleared (`days: 2 → 3`, `dp: 10 → 15`, total `207 → 212 pts`, `#218` of `1,429` active, `shipped=0`).
+
