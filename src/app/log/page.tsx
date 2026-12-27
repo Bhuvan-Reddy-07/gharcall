@@ -444,7 +444,7 @@ export default function VoiceLogPage() {
                     : "Record a quick voice recap (max 30s)"}
               </p>
               <p className="text-xs text-[#6f6157]">
-                Or upload any `.mp3`, `.wav`, `.m4a`, or `.ogg` WhatsApp voice note
+                Or upload any MP3, WAV, M4A, or OGG WhatsApp voice note
               </p>
             </div>
           </div>

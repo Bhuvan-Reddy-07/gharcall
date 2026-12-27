@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  BookmarkPlus,
   CheckCircle2,
   Loader2,
   ScanText,
@@ -14,8 +15,20 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import type { DataSource, ScannedNote } from "@/lib/types";
 
+function makeScanId(prefix: string): string {
+  return `${prefix}-${Date.now()}`;
+}
+
 export default function ScanPage() {
-  const { members, scans, apiHeaders, recordApiCall, addScan } = useGharCall();
+  const {
+    members,
+    scans,
+    apiHeaders,
+    recordApiCall,
+    addScan,
+    addMemory,
+    refreshPriorities,
+  } = useGharCall();
 
   const [memberId, setMemberId] = useState(members[0]?.id ?? "");
   const [languageCode, setLanguageCode] = useState(members[0]?.language ?? "te-IN");
@@ -29,6 +42,7 @@ export default function ScanPage() {
 
   const [audioBase64, setAudioBase64] = useState<string | null>(null);
   const [audioLabel, setAudioLabel] = useState("");
+  const [savedToVault, setSavedToVault] = useState(false);
 
   const handleFileChange = (picked: File | null) => {
     setFile(picked);
@@ -73,7 +87,7 @@ export default function ScanPage() {
       if (!res.ok) throw new Error(json.error ?? "Could not parse document.");
 
       const saved: ScannedNote = {
-        id: `sc-${Date.now()}`,
+        id: makeScanId("sc"),
         memberId,
         createdAt: new Date().toISOString(),
         fileName: file.name,
@@ -87,6 +101,7 @@ export default function ScanPage() {
       };
 
       setResult(saved);
+      setSavedToVault(false);
       addScan(saved);
       if (json.dataSource === "live") {
         recordApiCall("vision");
@@ -97,6 +112,33 @@ export default function ScanPage() {
     } finally {
       setBusyScan(false);
     }
+  };
+
+  const handleSaveToVault = async () => {
+    if (!result || !result.actionItems.length) return;
+    addMemory({
+      id: makeScanId("mem-scan"),
+      memberId: result.memberId || members[0]?.id || "mem-amma",
+      createdAt: new Date().toISOString(),
+      language: result.language,
+      sourceMode: "transcribe",
+      originalTranscript: result.extractedText.slice(0, 600),
+      englishTranslation: result.summary,
+      summary: `Scanned note (${result.fileName}): ${result.summary}`,
+      healthMentions: result.actionItems.slice(0, 4),
+      promises: result.actionItems.map((item, idx) => ({
+        id: `${makeScanId("sp")}-${idx}`,
+        text: item,
+        done: false,
+      })),
+      dates: [],
+      nextCallTopics: result.actionItems.slice(0, 3),
+      mood: "health_care",
+      dataSource: result.dataSource,
+      modelUsed: result.modelUsed,
+    });
+    setSavedToVault(true);
+    await refreshPriorities();
   };
 
   const handleSpeakDigest = async () => {
@@ -278,6 +320,26 @@ export default function ScanPage() {
                     </li>
                   ))}
                 </ul>
+                {result.actionItems.length ? (
+                  <button
+                    type="button"
+                    disabled={savedToVault}
+                    onClick={() => void handleSaveToVault()}
+                    className="mt-3 btn-secondary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
+                  >
+                    {savedToVault ? (
+                      <>
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#2f6f5e]" />
+                        Added to Call Circle Promises
+                      </>
+                    ) : (
+                      <>
+                        <BookmarkPlus className="h-3.5 w-3.5 text-[#c8552e]" />
+                        Save Checklist to Call Circle
+                      </>
+                    )}
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>

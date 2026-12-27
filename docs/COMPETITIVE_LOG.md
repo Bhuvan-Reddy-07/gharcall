@@ -221,3 +221,26 @@
   - `#9` **Bhavdeep** — `247 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
   - `#10` **Mitun Manav G Y** — `247 pts` (stage=`building`, prods=`11`, days=`2`, posts=`10`)
 
+## Snapshot — 2026-12-27 08:17 IST
+- **Registered builders:** `6427` (+0 since last scan)
+- **Active scorers (>0 pts or started):** `1403` (+28 since last scan)
+- **Stages:** `none=5151`, `started=363`, `building=913`, `shipped=0`
+- **Your entry (Hima Chandana Bhoomireddy):** rank=`185`, stage=`building`, total=`207 pts` (`prods=55`, `pts=20`, `days=2`, `cp=10`, `xp=45`, `qp=37`), products=`['Sarvam 105B', 'Token Factory', 'Sarvam Prism', 'Saaras', 'Bulbul', 'Dictate', 'Mayura / Sarvam Translate', 'Document AI']`, posts=`5`
+- **Product adoption:** Sarvam 105B: 1164, Bulbul: 1092, Saaras: 1082, Mayura / Sarvam Translate: 699, Sarvam Prism: 601, Document AI: 529, Token Factory: 316, Dictate: 278, Content Studio: 176, Voice Agents: 140, Cowork: 68
+- **Top active builders:**
+  - `#1` **Paramvir Singh** — `273 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#2` **Mayurdhvajsinh Jadeja** — `271 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#3` **Abdul Aziz Setiawan** — `271 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#4` **Kunal** — `271 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#5` **Aditya Vikram Singh** — `269 pts` (stage=`building`, prods=`10`, days=`3`, posts=`15`)
+  - `#7` **Aditya Parhad** — `269 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#6` **Bollavaram Sandeep Kumar** — `269 pts` (stage=`building`, prods=`11`, days=`2`, posts=`15`)
+  - `#12` **Soham** — `268 pts` (stage=`building`, prods=`11`, days=`3`, posts=`15`)
+  - `#10` **Arnav Angarkar** — `268 pts` (stage=`building`, prods=`11`, days=`3`, posts=`14`)
+  - `#8` **Ashmit Kumar Nayak** — `268 pts` (stage=`building`, prods=`11`, days=`2`, posts=`15`)
+
+### New Competitive Note (2026-12-27 08:17 IST)
+- **Smriti (স্মৃতি, DEV.to — Resolution 06):** Voice-first family photo memory archive for elderly/low-vision relatives (Bengali/Hindi/English). Strong emotional angle on real voices; narrower language/product coverage than GharCall.
+- **Raag (YouTube — Resolution 06):** Household care app with Tamil voice assistant for elderly parents (health records, calendars, check-ins). Narrower language scope than GharCall's 12+ voice / 17 text stack.
+- **Board movement:** Active scorers `1,403` (`shipped=0`). Top builders hit `273 pts` (`posts=15`, `days=3`, `prods=11`, `qp=43`). Reviews just reopened at `08:00 IST`.
+
